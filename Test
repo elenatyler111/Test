@@ -1,1 +1,16 @@
-Hi all, just one additional point I forgot to mention during our meeting: the second batch also includes the getPendingApprovals endpoint, which allows users to retrieve their pending approval requests. Please include this endpoint in the scope of the second batch as well.
+可以，现在就可以约她。你已经有首批 IAM 需求和源数据库的估算体量，足够用来讨论 DataHub V2 怎么计费、做第一版预算估算还需要哪些信息。邀请里用 première estimation budgétaire 很合适，也给后续调整组件和用量留出了空间。
+
+Objet — DataHub V2 – Première estimation budgétaire pour les cas d’usage IAM
+
+Bonjour [Prénom],
+
+Au sein de l’équipe IAM de CIB ITO Production Security, nous étudions actuellement l’offre DataHub V2 pour nos premiers cas d’usage IAM.
+
+Je vous propose cet échange pour mieux comprendre comment sont facturés Starburst et les composants complémentaires dont nous pourrions avoir besoin. Nous aimerions également savoir quelles informations vous seraient nécessaires pour établir une première estimation, en distinguant les éventuels frais de mise en place des coûts récurrents.
+
+Vous trouverez en pièce jointe une synthèse de nos besoins et les premières estimations de volumétrie des bases sources. Nous souhaitons avancer sur notre budget d’ici la fin de l’année.
+
+Merci d’avance pour votre aide.
+
+Bien cordialement,
+Weize Yan
