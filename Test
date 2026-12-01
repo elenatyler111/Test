@@ -1,69 +1,113 @@
-Figure 1 — Organisation des données IAM selon le modèle Medallion 
-
- 
-
-2.2 Data Lakehouse : chaîne de valeur et positionnement des composants 
-
-Data Lakehouse Value Chain  
-
-L'architecture Data Lakehouse repose sur un ensemble de composants complémentaires qui interviennent tout au long du cycle de vie des données. Cette modularité permet de combiner différentes solutions en fonction des besoins et de l'environnement existant. 
-
- 
-
-Le schéma ci-dessous présente une vue d'ensemble de cette chaîne de valeur, ainsi que le positionnement des principales catégories de technologies et de composants au sein de l'écosystème Data Lakehouse. 
-
-
-Figure 1 — Data Lakehouse Value Chain & Technology Landscape 
-
-(Cette représentation illustre les principales capacités et catégories de solutions intervenant dans un écosystème Data Lakehouse. Elle ne constitue ni une architecture technique cible ni une chaîne de traitement strictement séquentielle.) 
-
- 
-
-Au cœur de cette architecture, quatre grands blocs fonctionnels peuvent être distingués : 
-
-Storage : stockage des données au sein du Data Lake et structuration des données sous forme de tables à l'aide d'Open Table Formats. 
-
-Data Catalog & Data Management : référencement, organisation et gestion des métadonnées associées aux données. 
-
-Compute & Query Processing : traitement, transformation et interrogation des données à des fins analytiques et métiers. 
-
-Data Services : fonctions transverses permettant d'assurer notamment la sécurité, la gouvernance, la traçabilité et la maîtrise des accès aux données. 
-
-Ces différentes capacités peuvent être assurées par des composants spécialisés ou regroupées au sein de plateformes intégrées, permettant ainsi différentes approches de mise en œuvre d'une architecture Data Lakehouse. 
-
-Positionnement des composants technologiques au sein de BNP Paribas 
-
-
-Figure - Data Lakehouse Value Chain — BNP Paribas Technology Landscape 
-
-Au sein du groupe BNP Paribas, différentes technologies et plateformes ont été identifiées dans le cadre du benchmark interne, couvrant les différentes capacités de cette chaîne de valeur.  
-
-ITG PA3I propose, à travers son offre DataHub V2, un service de Data Query as a Service (DQaaS), reposant sur une stack technologique industrialisée, structurée autour de trois composants principaux : 
-
-Apache Airflow : orchestration et automatisation des pipelines de données ; 
-
-Apache Spark : préparation, transformation et traitement des données ; 
-
-Starburst : interrogation et accès fédéré aux données via SQL. 
-
-L'offre adopte une approche modulaire, permettant aux entités de souscrire à tout ou partie de ces services en fonction de leurs besoins et de leur architecture. 
-
-Cette stack technologique s'appuie également sur des briques complémentaires, notamment IBM Cloud Object Storage (COS) pour le stockage des données, Apache Iceberg pour la gestion des tables, ainsi qu'Apache Ranger et Vault pour la gestion des accès et la sécurisation des traitements. (Les modalités de mise à disposition et d'intégration de ces composants complémentaires restent à confirmer auprès de l'ITG.) 
-
-Plusieurs entités du Groupe, notamment CIB, ITG, Cardif, BCEF et PF, s'appuient sur tout ou partie de ces technologies pour mettre en œuvre leurs propres Data Hubs / Data Lakehouses, selon des périmètres et des configurations adaptés à leurs besoins respectifs (cf. BNPP Internal Data Platform Benchmark). 
-
-En parallèle de cette approche modulaire, Databricks constitue une autre solution envisagée au sein du Groupe. Il s'agit d'une plateforme Data Lakehouse intégrée, regroupant plusieurs de ces capacités au sein d'un même environnement. 
-
- 
-
-2.3 Analyse technique des composants et technologies 
-
-Cette section approfondit l'analyse des différentes briques technologiques intervenant dans une architecture Data Lakehouse, en s'appuyant notamment sur les solutions identifiées au sein de BNP Paribas. 
-
  
 
 2.3.1 Synthèse de l'analyse des composants 
 
-Le tableau ci-dessous présente une première évaluation des composants et capacités nécessaires à la mise en œuvre de la future plateforme Data, au regard des besoins du projet IAM / Production Security et des solutions identifiées au sein du Groupe.
+Le tableau ci-dessous présente une première évaluation des composants et capacités nécessaires à la mise en œuvre de la future plateforme Data, au regard des besoins du projet IAM / Production Security et des solutions identifiées au sein du Groupe. 
+
+Composant / Capacité 
+
+Solutions identifiées ou envisagées 
+
+Niveau de nécessité 
+
+Justification 
+
+Data Ingestion 
+
+Connecteurs, API, CFT, Spark, Starburst 
+
+Indispensable 
+
+Intégration et alimentation régulière des données issues des différents systèmes sources. 
+
+Streaming Platform 
+
+Apache Kafka 
+
+Selon les besoins 
+
+Intégration de flux de données en temps réel ou quasi réel. 
+
+Object Storage 
+
+IBM COS 
+
+Indispensable 
+
+Stockage des données sources et des données transformées sur un socle commun et évolutif. 
+
+Open Table Format 
+
+Apache Iceberg 
+
+Indispensable 
+
+Gestion transactionnelle, mise à jour, historisation et exploitation des données structurées directement sur l'Object Storage. 
+
+Table Catalog 
+
+Solution à confirmer 
+
+Nécessaire avec les formats de tables envisagés 
+
+Référencement des tables et gestion de leurs métadonnées, permettant leur exploitation cohérente par les différents moteurs. 
+
+Data Processing Engine dédié 
+
+Apache Spark 
+
+À évaluer 
+
+Dépend de la complexité des transformations, de la volumétrie et des capacités de traitement offertes par Starburst. 
+
+Query Engine & Data Federation 
+
+Starburst  
+
+Indispensable 
+
+Interrogation, transformation SQL, rapprochement de données multi-sources et accès aux données. 
+
+Orchestration & Automation 
+
+Apache Airflow 
+
+Indispensable 
+
+Automatisation des pipelines, gestion des dépendances et suivi des traitements. 
+
+Data Access & Consumption 
+
+Power BI, Dataiku, SQL, Python 
+
+Indispensable 
+
+Exploitation des données pour les besoins de reporting, d'analyse, de self-service et d'IA. 
+
+Data Security & Access Control 
+
+Apache Ranger, Vault, mécanismes natifs 
+
+Indispensable 
+
+Protection des données, gestion des droits d'accès et sécurisation du partage entre équipes et entités. 
+
+Data Governance & Lineage 
+
+Solutions à identifier 
+
+Indispensable 
+
+Documentation, traçabilité, maîtrise et réutilisation des données. 
+
+Data Quality & Observability 
+
+Capacités natives, contrôles automatisés, outils complémentaires 
+
+Indispensable 
+
+Fiabilité des données, supervision des pipelines et détection des anomalies. 
+
+
 
 
