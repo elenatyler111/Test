@@ -1,0 +1,70 @@
+1. Data Platform : architectures et enjeux 
+
+1.1 Data Warehouse, Data Lake et Data Lakehouse : concepts et évolution  
+
+Dans le contexte de la Production Security, et plus particulièrement de l’IAM, les besoins en matière de données ne se limitent plus au reporting et au suivi d’indicateurs opérationnels. Ils s’étendent progressivement à l’analyse croisée de données issues de systèmes hétérogènes, à l’identification d’anomalies et de comportements à risque, ainsi qu’au développement de nouveaux usages analytiques et d’Agentic IA. 
+
+Ces besoins impliquent de pouvoir exploiter conjointement des données provenant de différentes sources, notamment les référentiels d’identités, les systèmes de gestion des accès et des habilitations (MyIAM, ePassport), les solutions PAM ou encore les logs d’activité, sans dépendre exclusivement de modèles de données prédéfinis ou de traitements spécifiques à chaque cas d’usage. 
+
+Dans ce contexte, le choix d’une architecture de données ne se limite plus à la capacité de stockage ou aux performances de requêtage. Il doit également prendre en compte la diversité des données, leur intégration, leur gouvernance et leur réutilisation pour différents workloads. 
+
+Le Data Warehouse, le Data Lake et le Data Lakehouse proposent des approches distinctes pour répondre à ces enjeux, avec des caractéristiques, des avantages et des limites qu’il convient d’analyser. 
+
+Comparaison des caractéristiques architecturales et techniques 
+
+
+ 
+
+Positionnement et limites des architectures   
+
+Data Warehouse :   
+
+Le Data Warehouse se positionne principalement comme une architecture orientée vers des workloads stables, prédéfinis et décisionnels. Il est particulièrement adapté lorsque les modèles de données, les règles de gestion et les besoins analytiques sont clairement définis et relativement stables dans le temps. 
+
+Il permet de mettre à disposition des données préparées, cohérentes et directement exploitables pour l’analyse. En revanche, cette approche est moins adaptée à la conservation massive de données brutes et hétérogènes ou à des usages exploratoires évolutifs, et peut entraîner des coûts importants selon les besoins de stockage et de calcul. 
+
+ 
+
+Data Lake :  
+
+Le Data Lake se positionne comme un socle de données flexible, particulièrement adapté aux workloads exploratoires et aux besoins dont les usages ne sont pas nécessairement définis à l’avance. 
+
+Il permet d’intégrer et de conserver les données avant leur transformation, selon une logique souvent associée à l’ELT. Cette flexibilité nécessite toutefois un cadre de gouvernance et de structuration adapté afin d’éviter une accumulation de données difficilement exploitable. 
+
+ 
+
+Data Lakehouse : 
+
+Le Data Lakehouse se positionne comme une évolution du Data Lake, permettant de faire converger différents workloads autour d’un socle de données commun, de la BI et du reporting jusqu'au Data Engineering, à la Data Science et à l’IA. 
+
+Son principal avantage réside dans la combinaison des capacités du Data Lake et du Data Warehouse. En introduisant une couche de gestion des tables au-dessus du stockage objet, notamment via des formats tels qu’Apache Iceberg, Delta Lake ou Apache Hudi, le Lakehouse conserve la flexibilité, la scalabilité du Data Lake, tout en apportant des fonctionnalités traditionnellement associées au Data Warehouse : transactions ACID, gestion et évolution des schémas, versioning des données. 
+
+Cette approche implique néanmoins une complexité accrue liée à l’intégration, à l’interopérabilité, à la gouvernance et à l’exploitation opérationnelle des différents composants de la plateforme.  
+
+ 
+
+Évolution vers les architectures Data Lakehouse 
+
+Aujourd’hui, les architectures de données des entreprises évoluent de plus en plus vers des modèles de type Data Lakehouse, en réponse aux limites des Data Warehouses en matière de flexibilité face à la diversification des données et des usages, ainsi qu’aux défis de gouvernance rencontrés par les Data Lakes traditionnels.  
+
+L’émergence du Data Lakehouse ne vise pas uniquement à combiner les avantages du Data Lake et du Data Warehouse, mais également à faire évoluer la manière dont les entreprises organisent, gèrent et exploitent leurs données. 
+
+Cette évolution repose principalement sur trois facteurs : 
+
+a. Réduction de la duplication et des déplacements de données 
+
+Dans les architectures traditionnelles, les données sont souvent d’abord stockées dans un Data Lake, puis transformées et chargées dans un Data Warehouse pour les besoins analytiques (Data Lake → ETL → Data Warehouse).   
+
+L’approche Lakehouse vise à permettre aux moteurs de traitement et d’analyse d’accéder directement aux données stockées dans le Data Lake, afin de limiter les copies inutiles, les transferts de données et la maintenance de pipelines supplémentaires. 
+
+b. Évolution vers des architectures plus ouvertes et modulaires 
+
+Le Data Lakehouse ne représente pas uniquement une nouvelle architecture de stockage, mais également une approche plus modulaire de la conception des plateformes de données. 
+
+En découplant les différentes fonctions : stockage, calcul, gestion des tables et moteurs de requête,  les entreprises peuvent sélectionner et combiner les technologies en fonction de leurs besoins, tout en réduisant leur dépendance à un fournisseur unique. 
+
+c. Optimisation des coûts à long terme et de la flexibilité architecturale 
+
+Au-delà du développement de nouveaux usages Data et IA, les entreprises cherchent également à rationaliser leurs infrastructures, à limiter la multiplication des environnements spécialisés et à maîtriser leurs coûts d’exploitation à long terme. 
+
+Le recours à un stockage scalable et à des technologies ouvertes offre davantage de flexibilité dans le choix et l’évolution des composants. Toutefois, les économies ne sont pas automatiques et dépendent notamment des coûts de calcul, de gouvernance, de maintenance opérationnelle et de licences logicielles.
