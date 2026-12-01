@@ -1,64 +1,373 @@
  
 
-Figure — Illustration des workflows de données avec et sans Apache Spark. 
+Le recours à Spark devra donc être évalué en fonction de la volumétrie des données, de la complexité des transformations, des fréquences de traitement et des performances attendues. 
+
+Une approche progressive pourrait être envisagée, en s'appuyant dans un premier temps sur Starburst pour les traitements réalisables en SQL, puis en intégrant Spark si les besoins le justifient. La faisabilité de cette approche reste à confirmer au regard des capacités et des contraintes de l'offre DataHub V2. 
 
  
 
-Le tableau ci-dessous présente les principales différences entre ces deux scénarios ainsi que leurs implications pour le projet. 
+d) Orchestration & Automation — Apache Airflow 
+
+L'intégration, la transformation et la mise à jour régulière des données nécessitent la coordination et l'automatisation des différentes tâches constituant les pipelines de données. 
+
+Apache Airflow, proposé dans le cadre de l'offre DataHub V2, permet notamment : la planification et l'automatisation des workflows de données ; la gestion des dépendances entre les différentes tâches ; le déclenchement des traitements Spark et/ou des requêtes SQL via Starburst ; l'intégration de contrôles de qualité des données ; le suivi des exécutions, la gestion des erreurs et la relance des traitements en cas d'échec. 
+
+Airflow intervient en tant qu'orchestrateur : il coordonne l'exécution des différentes tâches, tandis que les traitements de données sont réalisés par des moteurs ou des environnements d'exécution dédiés.  
+
 
  
+
+Figure — Illustration du rôle d'Apache Airflow dans l'orchestration des pipelines de données. 
+
+L'orchestration constitue une brique essentielle pour automatiser l'alimentation et la mise à jour des différentes couches du Data Lakehouse. Dans le contexte IAM / Production Security, elle permet notamment de gérer les différentes fréquences de rafraîchissement des sources, de coordonner les traitements multi-sources et de faciliter la supervision des pipelines. 
+
+La standardisation et la réutilisation des workflows permettront également de faciliter l'intégration progressive de nouvelles sources de données et l'industrialisation des traitements. 
+
+ 
+
+e) Data Access & Consumption 
+
+La plateforme doit permettre de mettre à disposition les données auprès de différents consommateurs, en fonction de leurs besoins, de leurs usages et de leurs droits d'accès. 
+
+Data Access & Consumption Modes 
+
+Les données mises à disposition par la plateforme pourront être exploitées selon différents modes de consommation : (tableau) 
+
+Mode de consommation, Outils / Interfaces, Principaux usages 
+
+Business Intelligence & Reporting, Power BI, Dashboards, indicateurs de suivi et reporting de conformité. 
+
+Data Exploration & Analytics, SQL, Starburst Query Editor, Requêtes SQL en autonomie par les Business Analysts (BA), analyses ad hoc, investigations et rapprochements de données. 
+
+Data Science & Advanced Analytics, Dataiku, Python, Analyses avancées, automatisation et modélisation. 
+
+Application & AI Integration, API, connecteurs, plateformes IA, Intégration dans des applications métiers et exploitation des données pour des cas d'usage IA/ML. 
+
+
+
+
+
+
+
+ 
+
+ 
+
+L'utilisation d'un moteur de requête tel que Starburst permet de fournir un point d'accès commun aux données centralisées ou fédérées, tout en s'appuyant sur les outils de consommation existants. 
+
+Pour l'IAM, Starburst pourrait également couvrir une partie des usages actuellement assurés par BusinessObjects (BO), en permettant notamment aux Business Analysts d'interroger directement les données, sans dépendre systématiquement des équipes techniques pour la réalisation d'extractions. 
+
+L'objectif est de limiter la multiplication des extractions et des copies de données, tout en facilitant leur accès et leur réutilisation. 
+
+Data Products 
+
+Au-delà de la mise à disposition de tables et de datasets, la plateforme devra permettre de structurer et de publier des données sous forme de Data Products. 
+
+Un Data Product correspond à un ensemble de données répondant à des besoins métiers identifiés, documenté, maintenu et réutilisable par différents consommateurs. 
+
+Il repose notamment sur : un périmètre fonctionnel clairement défini ; des responsabilités identifiées (Data Ownership) ; des règles d'accès et de sécurité ; des exigences de qualité et de fraîcheur ; des modalités de consommation documentées. 
+
+Dans le contexte IAM, cette approche permettrait de mutualiser les données relatives aux identités, aux comptes, aux habilitations etc., afin de répondre à plusieurs cas d'usage sans reproduire les mêmes traitements et extractions. 
+
+La mise à disposition de Data Products contribuerait ainsi à faciliter le partage des données entre les équipes, à améliorer leur réutilisabilité et à accompagner l'extension progressive du périmètre de la plateforme 
+
+ 
+
+f) Transverse Data Services 
+
+Au-delà des capacités d'ingestion, de stockage, de traitement et de consommation, la plateforme doit intégrer des services transverses permettant d'assurer la sécurité, la gouvernance, la qualité et la traçabilité des données tout au long de leur cycle de vie. 
+
+Data Security & Access Control 
+
+Compte tenu de la sensibilité de notre domaine et des besoins de partage entre différentes équipes et entités, la plateforme devra intégrer des mécanismes de sécurité couvrant notamment : l'authentification des utilisateurs et des services ; la gestion des droits d'accès ; le contrôle d'accès à différents niveaux de granularité (catalogue, schéma, table, ligne et colonne) ; le chiffrement des données au repos et en transit ; la gestion des secrets et des comptes de service ; la journalisation et l'audit des accès aux données. 
+
+Dans le cadre de l'offre DataHub V2, Apache Ranger et Vault contribuent respectivement à la gestion des politiques d'accès aux données et à la gestion sécurisée des secrets. 
+
+Data Governance & Lineage 
+
+La centralisation et la fédération de données issues de différents systèmes sources nécessitent une gouvernance commune afin de faciliter leur identification, leur compréhension, leur partage et leur réutilisation. 
+
+Les principales capacités attendues sont : 
+
+Data Catalog : référencement et découverte des datasets et Data Products disponibles ; 
+
+Metadata Management : documentation des données et gestion des métadonnées techniques et métiers ; 
+
+Data Lineage : traçabilité des données depuis les systèmes sources jusqu'aux datasets consommés, en passant par les différentes étapes de transformation ; 
+
+Data Ownership : identification des responsables des données et de leur maintenance ; 
+
+Data Lifecycle Management : gestion des règles de conservation, d'archivage et de suppression des données. 
+
+Ces capacités sont particulièrement importantes dans la perspective d'une plateforme commune dans notre projet, afin de faciliter le partage des données tout en maintenant une maîtrise de leur origine, de leur signification et de leurs conditions d'utilisation. 
+
+ 
+
+3. Analyse comparative et positionnement des plateformes 
+
+Dans le cadre du benchmark interne réalisé au sein du groupe BNP Paribas et des échanges avec les différentes équipes techniques, trois principales solutions ont été identifiées et étudiées : Databricks, Starburst dans le cadre de l'offre DataHub V2, et OpenSearch / Elasticsearch. 
+
+L'objectif est de comparer ces solutions et d'évaluer leur adéquation avec les besoins actuels et futurs de la plateforme IAM / Production Security, en tenant compte de leurs capacités fonctionnelles, de leur architecture et de leurs conditions de mise en œuvre au sein du Groupe. 
+
+3.1 Critères d'évaluation (à enlever ?) 
+
+L'analyse comparative repose sur les critères suivants : 
+
+Couverture fonctionnelle : ingestion, stockage, transformation, interrogation et consommation des données ; 
+
+Architecture & interopérabilité : modularité, ouverture technologique, fédération et intégration avec les systèmes existants ; 
+
+Sécurité & gouvernance : contrôle des accès, catalogage, qualité et traçabilité des données ; 
+
+Scalabilité & évolutivité : capacité à accompagner l'augmentation des volumes, l'intégration de nouvelles sources et l'émergence de nouveaux cas d'usage ; 
+
+Complexité de mise en œuvre et d'exploitation : intégration, administration, maintenance et compétences nécessaires ; 
+
+Disponibilité au sein du Groupe : maturité de l'offre, conformité, support et délais de mise à disposition ; 
+
+Coûts : infrastructure, licences, stockage, calcul et exploitation. 
+
+ 
+
+ 
+
+3.2 Analyse comparative des solutions 
+
+Couverture fonctionnelle et technique 
 
 Critère 
 
-Starburst seul 
+Databricks 
 
-Spark + Starburst 
+Starburst / DataHub V2 
 
-Transformation des données 
+OpenSearch / Elasticsearch 
 
-Transformations SQL via Starburst 
+Positionnement 
 
-Traitements Spark et transformations SQL via Starburst 
+Plateforme Data & AI intégrée 
 
-Persistance des données 
+Architecture Data Lakehouse modulaire 
 
-Tables Iceberg sur IBM COS 
+Moteur de recherche, d'indexation et d'analyse 
 
-Tables Iceberg sur IBM COS 
+Stockage 
 
-Traitements complexes 
+Object Storage cloud 
 
-Dépend des capacités SQL et des performances de Starburst 
+IBM COS 
 
-Plus grande flexibilité dans la réalisation des traitements complexes 
+Stockage sous forme d'index 
 
-Traitements streaming 
+Gestion des tables 
 
-Nécessite une solution complémentaire 
+Delta Lake, Iceberg selon configuration 
 
-Possible via Spark Structured Streaming 
+Apache Iceberg 
 
-Interrogation et fédération des données 
+Pas de gestion de tables Lakehouse native 
 
-Starburst 
+Data Ingestion 
 
-Starburst 
+Capacités batch et streaming intégrées 
 
-Complexité de l'architecture 
+Connecteurs et traitements SQL / Spark 
 
-Limitée, avec un seul moteur de calcul 
+Mécanismes et pipelines d'ingestion, outils complémentaires selon les besoins 
 
-Plus élevée, avec deux moteurs à intégrer et à administrer 
+Data Processing & Transformation 
 
-Coûts d'infrastructure et d'exploitation 
+Spark, SQL, Python 
 
-Potentiellement réduits 
+Starburst SQL, Spark en complément 
 
-Ressources de calcul et coûts d'exploitation supplémentaires à évaluer 
+Transformations plus limitées, traitements complexes généralement externalisés 
 
-Évolutivité des traitements 
+Data Federation 
 
-Adaptée aux besoins couverts par SQL 
+Lakehouse Federation 
 
-Plus grande diversité de traitements et de cas d'usage 
+Fonctionnalité centrale de Starburst 
+
+Accès multi-sources plus limité, reposant principalement sur l'indexation 
+
+Rapprochements multi-sources 
+
+Jointures SQL et traitements distribués 
+
+Jointures SQL entre sources hétérogènes 
+
+Capacités de jointure limitées 
+
+Orchestration 
+
+Lakeflow Jobs 
+
+Apache Airflow 
+
+Orchestration de workflows complexes principalement externe 
+
+BI & Self-Service Analytics 
+
+Databricks SQL, outils BI 
+
+Query Editor, Power BI, Dataiku 
+
+Dashboards et exploration des données indexées 
+
+Data Products 
+
+Capacités intégrées de publication, gouvernance et partage 
+
+Construction et publication via les composants de l'architecture 
+
+Pas de cadre Data Product complet natif 
+
+Data Security 
+
+Mécanismes intégrés, Unity Catalog 
+
+Ranger, Vault et mécanismes complémentaires 
+
+Contrôle des accès aux index et aux données 
+
+Data Governance & Lineage 
+
+Unity Catalog 
+
+Capacités à compléter et à confirmer 
+
+Couverture plus limitée pour une gouvernance Data Lakehouse 
+
+Data Quality & Observability 
+
+Capacités intégrées 
+
+Contrôles via SQL, Spark, Airflow et outils complémentaires 
+
+Monitoring et supervision, contrôles de qualité à compléter 
+
+Data Science & AI/ML 
+
+Environnement intégré Data Science et IA/ML 
+
+Intégration avec des outils externes 
+
+Recherche vectorielle et fonctionnalités ML orientées recherche et analyse 
+
+Évolutivité 
+
+Évolution au sein d'une plateforme intégrée 
+
+Ajout progressif de composants selon les besoins 
+
+Évolution principalement orientée recherche, logs et événements 
+
+Faisabilité et conditions de mise en œuvre au sein du Groupe 
+
+Critère 
+
+Databricks 
+
+Starburst / DataHub V2 
+
+OpenSearch / Elasticsearch 
+
+Disponibilité 
+
+Mise à disposition en cours d'étude, calendrier à confirmer 
+
+Offre ITG PA3I existante 
+
+Technologies déjà utilisées au sein du Groupe, modalités d'accès à confirmer 
+
+Maturité des usages internes 
+
+À confirmer 
+
+Retours d'expérience de plusieurs entités 
+
+Retours d'expérience principalement orientés logs, recherche et monitoring 
+
+Modularité 
+
+Plateforme intégrée avec services activables selon les besoins 
+
+Souscription aux composants selon les besoins 
+
+Composants complémentaires à intégrer selon les usages 
+
+Complexité d'intégration 
+
+Capacités unifiées, intégration au SI à évaluer 
+
+Intégration et coordination de plusieurs composants 
+
+Faible pour les usages de recherche, plus élevée pour les besoins Lakehouse 
+
+Exploitation & Support 
+
+Modèle de support Groupe à confirmer 
+
+Support ITG PA3I et responsabilités d'exploitation à préciser 
+
+Modalités de support et d'exploitation à confirmer 
+
+Modèle de coûts 
+
+Consommation des ressources de calcul, stockage et services 
+
+Coûts des composants souscrits, stockage et ressources de calcul 
+
+Infrastructure, stockage, dimensionnement des clusters et licences éventuelles 
+
+Délais de mise en œuvre 
+
+Dépendants de la disponibilité de l'offre Groupe 
+
+Dépendants de l'onboarding et de l'intégration des composants 
+
+Dépendants du périmètre fonctionnel et des développements complémentaires 
+
+Adéquation globale avec les besoins du projet 
+
+Forte, sous réserve de disponibilité et de conformité 
+
+Forte, sous réserve de validation des composants et des coûts 
+
+Partielle, principalement pour des usages spécifiques 
+
+ 
+
+ 
+
+3.3 Positionnement des solutions au regard des besoins du projet 
+
+Starburst / DataHub V2 — Solution privilégiée à ce stade 
+
+L'approche modulaire proposée par DataHub V2 présente une bonne adéquation avec les besoins identifiés, notamment en matière de fédération, de consolidation multi-sources et de mise à disposition des données. Elle permet également d'adapter progressivement les composants de l'architecture à l'évolution du périmètre du projet. 
+
+La disponibilité de l'offre au sein du Groupe et les retours d'expérience existants constituent des éléments favorables à sa mise en œuvre. 
+
+Databricks — Alternative à considérer 
+
+Databricks présente une couverture fonctionnelle étendue, notamment en matière de Data Engineering, de gouvernance et d'IA/ML. Son approche intégrée pourrait simplifier l'intégration et l'administration des différentes capacités de la plateforme. 
+
+Sa pertinence devra toutefois être évaluée au regard du calendrier de mise à disposition au sein du Groupe, des contraintes de conformité et des coûts associés. 
+
+OpenSearch / Elasticsearch — Solution complémentaire 
+
+OpenSearch et Elasticsearch présentent un intérêt pour les cas d'usage orientés recherche, analyse de logs, exploration de données indexées et recherche vectorielle. 
+
+En revanche, leur couverture des besoins de transformation, de consolidation multi-sources et de gestion des données structurées apparaît moins adaptée à la mise en place du socle Data Lakehouse envisagé. 
+
+Ces technologies pourraient donc être mobilisées en complément de la plateforme pour répondre à des besoins spécifiques, plutôt que constituer son socle principal. 
+
+À ce stade, Starburst / DataHub V2 et Databricks constituent les deux principales solutions à approfondir. L'arbitrage final devra tenir compte de la faisabilité technique, des contraintes de sécurité, du calendrier de mise en œuvre et de l'estimation des coûts. 
+
+ 
+
+ 
+
+ 
 
