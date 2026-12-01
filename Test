@@ -1,70 +1,63 @@
-Cette première évaluation porte sur les capacités nécessaires à la plateforme et ne constitue pas un choix technologique définitif. Certaines capacités pourront être couvertes par un même composant ou intégrées nativement au sein d'une plateforme. 
+ 
 
-La section suivante détaille le rôle de ces composants, leur intérêt pour le projet ainsi que les principaux points d'arbitrage technologique. 
+Figure - Storage & Table Management in a Data Lakehouse Architecture 
+
+ Object Storage — IBM Cloud Object Storage (COS) 
+
+La mise en place d'un stockage objet répond au besoin de disposer d'un socle de stockage commun, évolutif et indépendant des moteurs de calcul, permettant de conserver aussi bien les données sources que les données issues des différentes étapes de transformation. 
+
+IBM Cloud Object Storage (COS), compatible avec l'API S3 et déjà utilisé au sein de plusieurs architectures Data Lakehouse du Groupe, constitue une solution pertinente à considérer pour le projet. 
+
+Les principaux points d'analyse concernent les modalités de mise à disposition du stockage, son dimensionnement, la classification des données ainsi que les coûts associés. 
+
+Open Table Formats — Apache Iceberg, Delta Lake, Apache Hudi 
+
+Le stockage de fichiers dans un Object Storage ne suffit pas à répondre à l'ensemble des besoins de gestion et d'exploitation des données structurées. L'utilisation d'un Open Table Format permet d'y apporter des capacités complémentaires, notamment la gestion transactionnelle (ACID), la mise à jour des données, l'évolution des schémas et la gestion des versions des tables. 
+
+Dans le contexte du projet, ces fonctionnalités présentent un intérêt particulier pour la consolidation de données issues de plusieurs systèmes sources, leur historisation et la persistance des données transformées. 
+
+Dans une architecture Medallion, les données des différentes couches, notamment Silver et Gold, peuvent ainsi être structurées, stockées et maintenues sous forme de tables directement sur l'Object Storage, sans nécessiter systématiquement le recours à une base de données relationnelle complémentaire. 
+
+Parmi les principaux Open Table Formats du marché (Apache Iceberg, Delta Lake et Apache Hudi), Apache Iceberg présente un intérêt particulier pour l'architecture modulaire étudiée, compte tenu de son adoption au sein du Groupe et de son interopérabilité avec différents moteurs, notamment Spark et Starburst. 
+
+Table Catalog & Metadata Management - (Databricks, à confirmer) 
+
+Dans une architecture modulaire, les différents moteurs de traitement et de requête doivent pouvoir accéder aux mêmes tables et à leurs métadonnées de manière cohérente. 
+
+L'utilisation d'un Table Catalog partagé permet notamment à Spark et Starburst de localiser et d'exploiter les mêmes tables Iceberg stockées sur IBM COS. 
+
+Le besoin porte donc principalement sur la disponibilité d'un mécanisme de catalogage partagé, plutôt que sur la mise en place systématique d'un composant supplémentaire. 
 
  
 
-2.3.2 Analyse détaillée des composants 
+c) Compute & Query Processing  
 
-a) Data Ingestion 
+La séparation du stockage et du calcul permet de mobiliser différents moteurs pour traiter et exploiter les données, en fonction de la nature des opérations et des besoins. 
 
-L'ingestion des données permet de collecter et d'intégrer au sein de la plateforme des données issues de sources hétérogènes (bases de données, API, fichiers, flux événementiels, etc.). 
+Deux principales catégories de moteurs peuvent être distinguées : Data Processing Engines : préparation, transformation et consolidation des données ; Query Engines : interrogation, fédération et mise à disposition des données. 
 
-Deux principaux modes d'ingestion peuvent être distingués : 
+Ces deux catégories présentent des fonctionnalités complémentaires, mais également un certain recouvrement, notamment en matière de transformation des données. 
 
-Critère 
+Data Processing & Transformation — Apache Spark 
 
-Batch Ingestion 
+Apache Spark est un moteur de calcul distribué permettant de réaliser des traitements de données à grande échelle, notamment : l'ingestion et la conversion des données ; le nettoyage et la standardisation des données ; les transformations complexes et la consolidation de données multi-sources ; les traitements batch et streaming. 
 
-Streaming Ingestion 
+Dans une architecture Medallion, Spark peut intervenir dans les différentes étapes de transformation des données, depuis l'intégration des données brutes jusqu'à la production de datasets consolidés et enrichis dans les couches Silver et Gold. 
 
-Principe 
+Les données ainsi transformées peuvent être stockées et maintenues sous forme de tables Iceberg directement sur IBM COS. 
 
-Chargement des données par lots, de manière périodique. 
+Dans le contexte du projet, le recours à Spark devra être évalué en fonction de la volumétrie des données, de la complexité des transformations et des besoins de traitement. Certaines transformations pourraient en effet être réalisées directement en SQL via Starburst, sans nécessiter systématiquement un moteur de traitement supplémentaire. 
 
-Intégration continue des données au fil de leur production. 
+Query Engine & Data Federation — Starburst 
 
-Latence 
+Starburst permet d'interroger des données issues de différentes sources à travers une interface SQL commune. 
 
-Dépend de la fréquence d'alimentation. 
+Ses principales capacités comprennent : l'interrogation des données stockées dans le Data Lakehouse ; l'accès à des sources de données hétérogènes via des connecteurs ; la fédération et le rapprochement de données multi-sources ; la transformation et la matérialisation de données via SQL ; la mise à disposition des données auprès des outils de consommation. 
 
-Temps réel ou quasi réel. 
+Dans le contexte IAM / Production Security, la fédération présente un intérêt particulier pour les cas d'usage nécessitant le croisement de données issues de différents systèmes, sans imposer leur centralisation physique préalable. 
 
-Complexité opérationnelle 
+Starburst pourrait ainsi répondre à la fois aux besoins d'interrogation, de fédération et à une partie des besoins de transformation des données. 
 
-Généralement limitée. 
+Analyse des scénarios de traitement envisagés 
 
-Plus élevée en raison de la gestion des flux continus. 
-
-Cas d'usage 
-
-Reporting, synchronisation de référentiels, analyses périodiques. 
-
-Monitoring en temps réel, détection d'anomalies, analyse d'événements. 
-
-Des technologies telles qu'Apache Kafka peuvent notamment intervenir dans la gestion et le transport de flux événementiels, tandis que les extractions batch ou incrémentales peuvent être réalisées à l'aide de connecteurs ou de traitements dédiés. 
-
-Les pratiques identifiées au sein du Groupe reposent principalement sur des mécanismes de collecte via API, transferts de fichiers (CFT) ou dépôts directs sur Object Storage, associés à des traitements d'intégration et d'orchestration. 
-
-L'architecture devra permettre de combiner différents modes d'ingestion selon les besoins, tout en favorisant la standardisation et la réutilisabilité des pipelines afin de faciliter l'intégration progressive de nouvelles sources de données. 
-
- 
-
-b) Storage & Table Management 
-
-Dans une architecture Data Lakehouse, la couche de stockage et de gestion des tables constitue le socle de données de la plateforme.  
-
-Elle repose sur trois briques complémentaires : Object Storage : stockage physique des données ; Open Table Formats : organisation et gestion des données sous forme de tables ; Table Catalog : référencement des tables et gestion de l'accès à leurs métadonnées. 
-
-L'association de ces trois briques permet de combiner la flexibilité et la scalabilité du Data Lake avec les capacités de gestion structurée et transactionnelle des données traditionnellement associées au Data Warehouse. 
-
-La séparation du stockage et du calcul permet également à différents moteurs de traitement et de requête d'accéder aux mêmes données, favorisant ainsi leur mutualisation et leur interopérabilité.
-
-
-
-
-
-
-
-
-
+Deux scénarios peuvent ainsi être envisagés dans le cadre du projet 
