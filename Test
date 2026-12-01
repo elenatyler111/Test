@@ -1,112 +1,69 @@
+Cette première évaluation porte sur les capacités nécessaires à la plateforme et ne constitue pas un choix technologique définitif. Certaines capacités pourront être couvertes par un même composant ou intégrées nativement au sein d'une plateforme. 
+
+La section suivante détaille le rôle de ces composants, leur intérêt pour le projet ainsi que les principaux points d'arbitrage technologique. 
+
  
 
-2.3.1 Synthèse de l'analyse des composants 
+2.3.2 Analyse détaillée des composants 
 
-Le tableau ci-dessous présente une première évaluation des composants et capacités nécessaires à la mise en œuvre de la future plateforme Data, au regard des besoins du projet IAM / Production Security et des solutions identifiées au sein du Groupe. 
+a) Data Ingestion 
 
-Composant / Capacité 
+L'ingestion des données permet de collecter et d'intégrer au sein de la plateforme des données issues de sources hétérogènes (bases de données, API, fichiers, flux événementiels, etc.). 
 
-Solutions identifiées ou envisagées 
+Deux principaux modes d'ingestion peuvent être distingués : 
 
-Niveau de nécessité 
+Critère 
 
-Justification 
+Batch Ingestion 
 
-Data Ingestion 
+Streaming Ingestion 
 
-Connecteurs, API, CFT, Spark, Starburst 
+Principe 
 
-Indispensable 
+Chargement des données par lots, de manière périodique. 
 
-Intégration et alimentation régulière des données issues des différents systèmes sources. 
+Intégration continue des données au fil de leur production. 
 
-Streaming Platform 
+Latence 
 
-Apache Kafka 
+Dépend de la fréquence d'alimentation. 
 
-Selon les besoins 
+Temps réel ou quasi réel. 
 
-Intégration de flux de données en temps réel ou quasi réel. 
+Complexité opérationnelle 
 
-Object Storage 
+Généralement limitée. 
 
-IBM COS 
+Plus élevée en raison de la gestion des flux continus. 
 
-Indispensable 
+Cas d'usage 
 
-Stockage des données sources et des données transformées sur un socle commun et évolutif. 
+Reporting, synchronisation de référentiels, analyses périodiques. 
 
-Open Table Format 
+Monitoring en temps réel, détection d'anomalies, analyse d'événements. 
 
-Apache Iceberg 
+Des technologies telles qu'Apache Kafka peuvent notamment intervenir dans la gestion et le transport de flux événementiels, tandis que les extractions batch ou incrémentales peuvent être réalisées à l'aide de connecteurs ou de traitements dédiés. 
 
-Indispensable 
+Les pratiques identifiées au sein du Groupe reposent principalement sur des mécanismes de collecte via API, transferts de fichiers (CFT) ou dépôts directs sur Object Storage, associés à des traitements d'intégration et d'orchestration. 
 
-Gestion transactionnelle, mise à jour, historisation et exploitation des données structurées directement sur l'Object Storage. 
+L'architecture devra permettre de combiner différents modes d'ingestion selon les besoins, tout en favorisant la standardisation et la réutilisabilité des pipelines afin de faciliter l'intégration progressive de nouvelles sources de données. 
 
-Table Catalog 
+ 
 
-Solution à confirmer 
+b) Storage & Table Management 
 
-Nécessaire avec les formats de tables envisagés 
+Dans une architecture Data Lakehouse, la couche de stockage et de gestion des tables constitue le socle de données de la plateforme.  
 
-Référencement des tables et gestion de leurs métadonnées, permettant leur exploitation cohérente par les différents moteurs. 
+Elle repose sur trois briques complémentaires : Object Storage : stockage physique des données ; Open Table Formats : organisation et gestion des données sous forme de tables ; Table Catalog : référencement des tables et gestion de l'accès à leurs métadonnées. 
 
-Data Processing Engine dédié 
+L'association de ces trois briques permet de combiner la flexibilité et la scalabilité du Data Lake avec les capacités de gestion structurée et transactionnelle des données traditionnellement associées au Data Warehouse. 
 
-Apache Spark 
+La séparation du stockage et du calcul permet également à différents moteurs de traitement et de requête d'accéder aux mêmes données, favorisant ainsi leur mutualisation et leur interopérabilité.
 
-À évaluer 
 
-Dépend de la complexité des transformations, de la volumétrie et des capacités de traitement offertes par Starburst. 
 
-Query Engine & Data Federation 
 
-Starburst  
 
-Indispensable 
-
-Interrogation, transformation SQL, rapprochement de données multi-sources et accès aux données. 
-
-Orchestration & Automation 
-
-Apache Airflow 
-
-Indispensable 
-
-Automatisation des pipelines, gestion des dépendances et suivi des traitements. 
-
-Data Access & Consumption 
-
-Power BI, Dataiku, SQL, Python 
-
-Indispensable 
-
-Exploitation des données pour les besoins de reporting, d'analyse, de self-service et d'IA. 
-
-Data Security & Access Control 
-
-Apache Ranger, Vault, mécanismes natifs 
-
-Indispensable 
-
-Protection des données, gestion des droits d'accès et sécurisation du partage entre équipes et entités. 
-
-Data Governance & Lineage 
-
-Solutions à identifier 
-
-Indispensable 
-
-Documentation, traçabilité, maîtrise et réutilisation des données. 
-
-Data Quality & Observability 
-
-Capacités natives, contrôles automatisés, outils complémentaires 
-
-Indispensable 
-
-Fiabilité des données, supervision des pipelines et détection des anomalies. 
 
 
 
