@@ -1,63 +1,64 @@
  
 
-Figure - Storage & Table Management in a Data Lakehouse Architecture 
-
- Object Storage — IBM Cloud Object Storage (COS) 
-
-La mise en place d'un stockage objet répond au besoin de disposer d'un socle de stockage commun, évolutif et indépendant des moteurs de calcul, permettant de conserver aussi bien les données sources que les données issues des différentes étapes de transformation. 
-
-IBM Cloud Object Storage (COS), compatible avec l'API S3 et déjà utilisé au sein de plusieurs architectures Data Lakehouse du Groupe, constitue une solution pertinente à considérer pour le projet. 
-
-Les principaux points d'analyse concernent les modalités de mise à disposition du stockage, son dimensionnement, la classification des données ainsi que les coûts associés. 
-
-Open Table Formats — Apache Iceberg, Delta Lake, Apache Hudi 
-
-Le stockage de fichiers dans un Object Storage ne suffit pas à répondre à l'ensemble des besoins de gestion et d'exploitation des données structurées. L'utilisation d'un Open Table Format permet d'y apporter des capacités complémentaires, notamment la gestion transactionnelle (ACID), la mise à jour des données, l'évolution des schémas et la gestion des versions des tables. 
-
-Dans le contexte du projet, ces fonctionnalités présentent un intérêt particulier pour la consolidation de données issues de plusieurs systèmes sources, leur historisation et la persistance des données transformées. 
-
-Dans une architecture Medallion, les données des différentes couches, notamment Silver et Gold, peuvent ainsi être structurées, stockées et maintenues sous forme de tables directement sur l'Object Storage, sans nécessiter systématiquement le recours à une base de données relationnelle complémentaire. 
-
-Parmi les principaux Open Table Formats du marché (Apache Iceberg, Delta Lake et Apache Hudi), Apache Iceberg présente un intérêt particulier pour l'architecture modulaire étudiée, compte tenu de son adoption au sein du Groupe et de son interopérabilité avec différents moteurs, notamment Spark et Starburst. 
-
-Table Catalog & Metadata Management - (Databricks, à confirmer) 
-
-Dans une architecture modulaire, les différents moteurs de traitement et de requête doivent pouvoir accéder aux mêmes tables et à leurs métadonnées de manière cohérente. 
-
-L'utilisation d'un Table Catalog partagé permet notamment à Spark et Starburst de localiser et d'exploiter les mêmes tables Iceberg stockées sur IBM COS. 
-
-Le besoin porte donc principalement sur la disponibilité d'un mécanisme de catalogage partagé, plutôt que sur la mise en place systématique d'un composant supplémentaire. 
+Figure — Illustration des workflows de données avec et sans Apache Spark. 
 
  
 
-c) Compute & Query Processing  
+Le tableau ci-dessous présente les principales différences entre ces deux scénarios ainsi que leurs implications pour le projet. 
 
-La séparation du stockage et du calcul permet de mobiliser différents moteurs pour traiter et exploiter les données, en fonction de la nature des opérations et des besoins. 
+ 
 
-Deux principales catégories de moteurs peuvent être distinguées : Data Processing Engines : préparation, transformation et consolidation des données ; Query Engines : interrogation, fédération et mise à disposition des données. 
+Critère 
 
-Ces deux catégories présentent des fonctionnalités complémentaires, mais également un certain recouvrement, notamment en matière de transformation des données. 
+Starburst seul 
 
-Data Processing & Transformation — Apache Spark 
+Spark + Starburst 
 
-Apache Spark est un moteur de calcul distribué permettant de réaliser des traitements de données à grande échelle, notamment : l'ingestion et la conversion des données ; le nettoyage et la standardisation des données ; les transformations complexes et la consolidation de données multi-sources ; les traitements batch et streaming. 
+Transformation des données 
 
-Dans une architecture Medallion, Spark peut intervenir dans les différentes étapes de transformation des données, depuis l'intégration des données brutes jusqu'à la production de datasets consolidés et enrichis dans les couches Silver et Gold. 
+Transformations SQL via Starburst 
 
-Les données ainsi transformées peuvent être stockées et maintenues sous forme de tables Iceberg directement sur IBM COS. 
+Traitements Spark et transformations SQL via Starburst 
 
-Dans le contexte du projet, le recours à Spark devra être évalué en fonction de la volumétrie des données, de la complexité des transformations et des besoins de traitement. Certaines transformations pourraient en effet être réalisées directement en SQL via Starburst, sans nécessiter systématiquement un moteur de traitement supplémentaire. 
+Persistance des données 
 
-Query Engine & Data Federation — Starburst 
+Tables Iceberg sur IBM COS 
 
-Starburst permet d'interroger des données issues de différentes sources à travers une interface SQL commune. 
+Tables Iceberg sur IBM COS 
 
-Ses principales capacités comprennent : l'interrogation des données stockées dans le Data Lakehouse ; l'accès à des sources de données hétérogènes via des connecteurs ; la fédération et le rapprochement de données multi-sources ; la transformation et la matérialisation de données via SQL ; la mise à disposition des données auprès des outils de consommation. 
+Traitements complexes 
 
-Dans le contexte IAM / Production Security, la fédération présente un intérêt particulier pour les cas d'usage nécessitant le croisement de données issues de différents systèmes, sans imposer leur centralisation physique préalable. 
+Dépend des capacités SQL et des performances de Starburst 
 
-Starburst pourrait ainsi répondre à la fois aux besoins d'interrogation, de fédération et à une partie des besoins de transformation des données. 
+Plus grande flexibilité dans la réalisation des traitements complexes 
 
-Analyse des scénarios de traitement envisagés 
+Traitements streaming 
 
-Deux scénarios peuvent ainsi être envisagés dans le cadre du projet 
+Nécessite une solution complémentaire 
+
+Possible via Spark Structured Streaming 
+
+Interrogation et fédération des données 
+
+Starburst 
+
+Starburst 
+
+Complexité de l'architecture 
+
+Limitée, avec un seul moteur de calcul 
+
+Plus élevée, avec deux moteurs à intégrer et à administrer 
+
+Coûts d'infrastructure et d'exploitation 
+
+Potentiellement réduits 
+
+Ressources de calcul et coûts d'exploitation supplémentaires à évaluer 
+
+Évolutivité des traitements 
+
+Adaptée aux besoins couverts par SQL 
+
+Plus grande diversité de traitements et de cas d'usage 
+
