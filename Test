@@ -1,29 +1,69 @@
-Dans une architecture Data Lakehouse, les données issues de systèmes hétérogènes doivent être progressivement structurées, fiabilisées et préparées pour répondre à différents besoins analytiques et opérationnels. L'objectif est de constituer un socle de données fiable et réutilisable, capable d'alimenter différents usages sans multiplier les traitements spécifiques à chaque besoin. 
-
-L’architecture Medallion, organisée en trois couches Bronze, Silver et Gold constitue un modèle courant pour structurer ce cycle de transformation.  
-
-Bronze — Données brutes  
-
-La couche Bronze accueille les données issues des systèmes sources dans un état aussi proche que possible de leur format d'origine, avec un minimum de transformations. 
-
-Elle permet de préserver les données initiales et les métadonnées d'ingestion (source, date de chargement, identifiant de traitement), afin de faciliter la traçabilité, l'audit et le retraitement des données. Selon les besoins, elle peut également conserver l'historique des données ou de leurs modifications. 
-
-Dans le contexte de notre projet, cette couche pourrait notamment intégrer les données provenant de MyIAM, d'ePassport, de TIM, de PAM et des logs d'événements collectés par le SIEM etc. 
-
-Silver — Données consolidées et réutilisables  
-
-La couche Silver constitue un socle de données préparées et réutilisables. Elle intègre les traitements de nettoyage, de validation, de déduplication, de normalisation et de rapprochement entre différentes tables ou systèmes.  
-
-Pour l'IAM, cette couche pourrait notamment reprendre les fonctions actuellement assurées par la Reporting DB, en constituant une vue consolidée des identités, des habilitations, des applications, des entitlements etc. exploitable par plusieurs cas d'usage. 
-
-Gold — Données métiers 
-
-La couche Gold regroupe les jeux de données préparés pour des besoins métiers identifiés. Elle intègre les transformations et règles métier spécifiques aux cas d'usage, ainsi que les agrégations et modèles de données adaptés à leur consommation. 
-
-Elle peut inclure des tables analytiques, des indicateurs métiers et des jeux de données destinés à alimenter les outils de BI, les analyses de conformité et d'autres usages Data & IA. Elle peut également servir de base à des Data Products orientés métiers. 
-
-Pour l’IAM, cette couche pourrait par exemple contenir des jeux de données dédiés à l’analyse des Bypass. 
+Figure 1 — Organisation des données IAM selon le modèle Medallion 
 
  
 
-Schéma Organisation des données IAM
+2.2 Data Lakehouse : chaîne de valeur et positionnement des composants 
+
+Data Lakehouse Value Chain  
+
+L'architecture Data Lakehouse repose sur un ensemble de composants complémentaires qui interviennent tout au long du cycle de vie des données. Cette modularité permet de combiner différentes solutions en fonction des besoins et de l'environnement existant. 
+
+ 
+
+Le schéma ci-dessous présente une vue d'ensemble de cette chaîne de valeur, ainsi que le positionnement des principales catégories de technologies et de composants au sein de l'écosystème Data Lakehouse. 
+
+
+Figure 1 — Data Lakehouse Value Chain & Technology Landscape 
+
+(Cette représentation illustre les principales capacités et catégories de solutions intervenant dans un écosystème Data Lakehouse. Elle ne constitue ni une architecture technique cible ni une chaîne de traitement strictement séquentielle.) 
+
+ 
+
+Au cœur de cette architecture, quatre grands blocs fonctionnels peuvent être distingués : 
+
+Storage : stockage des données au sein du Data Lake et structuration des données sous forme de tables à l'aide d'Open Table Formats. 
+
+Data Catalog & Data Management : référencement, organisation et gestion des métadonnées associées aux données. 
+
+Compute & Query Processing : traitement, transformation et interrogation des données à des fins analytiques et métiers. 
+
+Data Services : fonctions transverses permettant d'assurer notamment la sécurité, la gouvernance, la traçabilité et la maîtrise des accès aux données. 
+
+Ces différentes capacités peuvent être assurées par des composants spécialisés ou regroupées au sein de plateformes intégrées, permettant ainsi différentes approches de mise en œuvre d'une architecture Data Lakehouse. 
+
+Positionnement des composants technologiques au sein de BNP Paribas 
+
+
+Figure - Data Lakehouse Value Chain — BNP Paribas Technology Landscape 
+
+Au sein du groupe BNP Paribas, différentes technologies et plateformes ont été identifiées dans le cadre du benchmark interne, couvrant les différentes capacités de cette chaîne de valeur.  
+
+ITG PA3I propose, à travers son offre DataHub V2, un service de Data Query as a Service (DQaaS), reposant sur une stack technologique industrialisée, structurée autour de trois composants principaux : 
+
+Apache Airflow : orchestration et automatisation des pipelines de données ; 
+
+Apache Spark : préparation, transformation et traitement des données ; 
+
+Starburst : interrogation et accès fédéré aux données via SQL. 
+
+L'offre adopte une approche modulaire, permettant aux entités de souscrire à tout ou partie de ces services en fonction de leurs besoins et de leur architecture. 
+
+Cette stack technologique s'appuie également sur des briques complémentaires, notamment IBM Cloud Object Storage (COS) pour le stockage des données, Apache Iceberg pour la gestion des tables, ainsi qu'Apache Ranger et Vault pour la gestion des accès et la sécurisation des traitements. (Les modalités de mise à disposition et d'intégration de ces composants complémentaires restent à confirmer auprès de l'ITG.) 
+
+Plusieurs entités du Groupe, notamment CIB, ITG, Cardif, BCEF et PF, s'appuient sur tout ou partie de ces technologies pour mettre en œuvre leurs propres Data Hubs / Data Lakehouses, selon des périmètres et des configurations adaptés à leurs besoins respectifs (cf. BNPP Internal Data Platform Benchmark). 
+
+En parallèle de cette approche modulaire, Databricks constitue une autre solution envisagée au sein du Groupe. Il s'agit d'une plateforme Data Lakehouse intégrée, regroupant plusieurs de ces capacités au sein d'un même environnement. 
+
+ 
+
+2.3 Analyse technique des composants et technologies 
+
+Cette section approfondit l'analyse des différentes briques technologiques intervenant dans une architecture Data Lakehouse, en s'appuyant notamment sur les solutions identifiées au sein de BNP Paribas. 
+
+ 
+
+2.3.1 Synthèse de l'analyse des composants 
+
+Le tableau ci-dessous présente une première évaluation des composants et capacités nécessaires à la mise en œuvre de la future plateforme Data, au regard des besoins du projet IAM / Production Security et des solutions identifiées au sein du Groupe.
+
+
