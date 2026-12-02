@@ -1,14 +1,5 @@
-**Synthèse comparative des solutions étudiées**
+Le choix de Starburst à ce stade n'exclut pas une éventuelle migration vers Databricks à moyen ou long terme. L'adoption d'une architecture modulaire reposant sur des formats de données ouverts permettrait de faciliter cette transition.
 
-| Critère | Starburst / DataHub V2 | Databricks | OpenSearch / Elasticsearch |
-|---|---|---|---|
-| Positionnement | Architecture Data Lakehouse modulaire | Plateforme Data & AI intégrée | Moteur de recherche et d'analyse |
-| Adéquation avec nos besoins | Forte | Forte sur le plan fonctionnel | Partielle |
-| Disponibilité au sein du Groupe | Offre ITG PA3I existante | Encore à l'étude, sans calendrier de mise en service confirmé | Offre CIB ITO Infra existante pour OpenSearch |
-| Mise en œuvre | Composants modulaires et stockage IBM COS à souscrire séparément | Conditions de mise à disposition et d'hébergement à confirmer | Intégration de composants complémentaires nécessaire pour couvrir les besoins Lakehouse |
-| Exploitation & Support | Maintenance technique, support N2/N3 et accompagnement à l'onboarding par ITG PA3I | À confirmer | Gestion des clusters par l'équipe OpenSearch ; intégration et développements à la charge de l'équipe utilisatrice |
-| Délais | Environ 3 mois pour la création du compte IBM après souscription | Pas de visibilité à ce stade | À confirmer |
-| Coûts | Estimation en cours | À confirmer | À évaluer |
-| Orientation proposée | **Solution privilégiée à ce stade** | Alternative à moyen / long terme | Solution complémentaire pour des usages spécifiques |
+Victor a également réalisé une analyse comparative approfondie de ces deux solutions, incluant les modalités techniques, les impacts et les risques associés à une éventuelle migration de Starburst vers Databricks (cf. document joint).
 
-L'analyse comparative détaillée des capacités fonctionnelles et techniques ainsi que des conditions de mise en œuvre est disponible dans la section 3 du document Technical Analysis joint à ce mail.
+Le choix de Starburst à ce stade n'exclut pas une éventuelle migration vers Databricks à terme. Cette transition pourrait être facilitée par certains choix d'architecture et de formats de données ouverts (cf. analyse comparative Starburst / Databricks réalisée par Victor, incluant une étude des modalités et impacts de migration).
