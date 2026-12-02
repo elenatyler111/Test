@@ -1,19 +1,11 @@
-Bonjour,
+Par ailleurs, l'offre interne OpenSearch étant principalement centrée sur la mise à disposition et la gestion du cycle de vie des clusters, la couverture des besoins du projet nécessiterait l'intégration de composants complémentaires ainsi que des efforts supplémentaires de développement et de maintenance à la charge de l'entité utilisatrice.
 
-Je me permets de te contacter dans le cadre de notre projet de mise en place d'une Data Platform au sein de Production Security côté CIB, avec un premier périmètre centré sur l'IAM.
+Ces technologies pourraient donc être mobilisées en complément de la plateforme pour répondre à des besoins spécifiques, plutôt que constituer son socle principal.
 
-À l'issue de notre benchmark des différentes solutions disponibles en interne, nous envisageons de nous orienter vers l'offre DataHub V2 (Starburst).
+Conclusion
 
-Lors de notre échange avec Annie aujourd'hui, nous avons compris que le stockage IBM COS n'était pas inclus dans cette offre et que nous devions y souscrire séparément.
+Au regard de l'adéquation fonctionnelle et technique des solutions étudiées ainsi que de leur disponibilité au sein du Groupe, Starburst / DataHub V2 apparaît à ce stade comme l'option la plus pertinente pour poursuivre les travaux de définition de l'architecture cible.
 
-Nous souhaiterions donc échanger avec toi afin de mieux comprendre :
+Databricks reste une alternative à considérer en fonction de l'évolution de l'offre Groupe, tandis qu'OpenSearch / Elasticsearch se positionne davantage comme une solution complémentaire pour des usages spécifiques.
 
-- Le processus de souscription à l'offre IBM COS et les prérequis associés ;
-- Le modèle de facturation et les délais de mise à disposition ;
-- La possibilité de mener en parallèle les démarches de souscription et de mise en place d'IBM COS et de DataHub V2, afin d'optimiser le planning de notre projet.
-
-Serais-tu disponible pour un court échange dans les prochains jours ?
-
-Merci par avance pour ton aide.
-
-Bonne journée,
+La validation finale de l'orientation technologique reste conditionnée à la confirmation des prérequis techniques, des contraintes de sécurité et de classification des données, des coûts ainsi que des délais de mise en œuvre.
