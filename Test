@@ -1,11 +1,75 @@
-Par ailleurs, l'offre interne OpenSearch étant principalement centrée sur la mise à disposition et la gestion du cycle de vie des clusters, la couverture des besoins du projet nécessiterait l'intégration de composants complémentaires ainsi que des efforts supplémentaires de développement et de maintenance à la charge de l'entité utilisatrice.
+Bonjour à tous,
 
-Ces technologies pourraient donc être mobilisées en complément de la plateforme pour répondre à des besoins spécifiques, plutôt que constituer son socle principal.
+Vous trouverez en pièce jointe le document **Technical Analysis**, réalisé dans la continuité du benchmark interne, qui couvre les éléments suivants :
 
-Conclusion
+- Les concepts et l'évolution des architectures Data Warehouse, Data Lake et Data Lakehouse ;
+- L'organisation des données dans un Data Lakehouse et le positionnement des différentes briques technologiques ;
+- L'analyse des composants nécessaires au regard de nos besoins ;
+- L'analyse comparative et le positionnement des principales solutions identifiées au sein du Groupe.
 
-Au regard de l'adéquation fonctionnelle et technique des solutions étudiées ainsi que de leur disponibilité au sein du Groupe, Starburst / DataHub V2 apparaît à ce stade comme l'option la plus pertinente pour poursuivre les travaux de définition de l'architecture cible.
+Ce document a vocation à servir de référence pour les choix technologiques et les travaux de définition de l'architecture cible.
 
-Databricks reste une alternative à considérer en fonction de l'évolution de l'offre Groupe, tandis qu'OpenSearch / Elasticsearch se positionne davantage comme une solution complémentaire pour des usages spécifiques.
+**1. Synthèse de l'analyse et orientation technologique**
 
-La validation finale de l'orientation technologique reste conditionnée à la confirmation des prérequis techniques, des contraintes de sécurité et de classification des données, des coûts ainsi que des délais de mise en œuvre.
+Vous trouverez ci-dessous une synthèse du positionnement des trois solutions étudiées :
+
+| Solution | Positionnement | Principaux points d'attention |
+|---|---|---|
+| Starburst / DataHub V2 | Solution privilégiée à ce stade | Architecture modulaire, fédération et consolidation multi-sources. Composants complémentaires, coûts et délais à confirmer. |
+| Databricks | Alternative à moyen / long terme | Plateforme Data & AI intégrée. Mise à disposition au sein du Groupe encore à l'étude, sans calendrier de mise en service confirmé. |
+| OpenSearch / Elasticsearch | Solution complémentaire | Adaptée aux usages de recherche, d'analyse de logs et de recherche vectorielle, mais moins adaptée à la mise en place d'un socle Data Lakehouse. |
+
+Les échanges avec les Technical Architects et le Data Architect de CIB ont également permis de confirmer que **Starburst constitue, à ce stade, la solution la plus adaptée à nos besoins**, en association avec des briques complémentaires telles qu'IBM COS, Apache Airflow et Apache Iceberg, dont le périmètre et les modalités d'intégration restent à confirmer.
+
+Databricks ne sera pas retenu parmi les options à court terme, compte tenu de l'absence de visibilité sur son calendrier de mise à disposition et des contraintes de classification et d'hébergement des données restant à clarifier.
+
+Une éventuelle migration vers Databricks à plus long terme reste envisageable. Les premières analyses réalisées par Victor indiquent que cette transition pourrait être facilitée par certains choix d'architecture et de formats de données ouverts (cf. document joint relatif à la comparaison des deux solutions et aux possibilités de migration).
+
+Vous trouverez également en pièce jointe les travaux réalisés par Victor concernant le sizing des bases de données et le recensement des attributs.
+
+**2. Travaux en cours**
+
+- Échanges avec les équipes techniques et Offering Managers d'ITG afin d'obtenir une estimation des coûts des différentes briques technologiques, notamment DataHub V2 et IBM COS.
+- Clarification des modalités de souscription et d'onboarding. Un délai d'environ trois mois est actuellement annoncé pour la création d'un compte IBM à compter de la souscription, avant la mise à disposition des outils DataHub V2. Le stockage IBM COS faisant l'objet d'une offre distincte, ses modalités et délais de mise à disposition restent à confirmer.
+- Échanges avec les Enterprise Architects / Data Architects de CIB afin de définir la classification des données concernées par le projet et, par conséquent, les options d'hébergement autorisées.
+- Analyse des bases de données existantes, de leur structure et des flux d'alimentation, notamment dans la perspective du décommissionnement de la Reporting DB MyIAM.
+
+**3. Prochaines étapes**
+
+- Échanger avec le Data Architect d'ITG afin de définir, sur la base de nos besoins, les composants nécessaires, leur dimensionnement et l'architecture cible.
+- Vérifier si nous disposons déjà d'un compte IBM pouvant être réutilisé afin de réduire le délai d'onboarding.
+- Clarifier les dépendances entre DataHub V2 et IBM COS ainsi que la possibilité de mener les démarches de souscription et d'onboarding en parallèle.
+- Finaliser l'estimation des coûts d'infrastructure et de Build & Run, ainsi que l'évaluation des bénéfices attendus et du ROI, en vue de la formalisation de la Project Card.
+- Définir le périmètre de la première phase du projet et établir un planning prévisionnel tenant compte des prérequis, des validations nécessaires et des délais de mise à disposition des composants.
+
+N'hésitez pas à me faire part de vos remarques ou questions concernant les analyses et les orientations présentées.
+
+Bonne journée,
+
+
+
+
+
+
+**2. Travaux en cours**
+
+- Échanges avec les équipes techniques et Offering Managers d'ITG afin d'estimer les coûts des différentes briques technologiques (DataHub V2, IBM COS, etc.).
+- Clarification des modalités de souscription et d'onboarding, notamment du délai d'environ trois mois nécessaire à la création d'un compte IBM.
+- Échanges avec les équipes d'Enterprise Architecture et de Data Architecture de CIB concernant le processus de déclaration de l'IT initiative, sa gouvernance et la classification des données.
+- Analyse des bases de données existantes, de leur structure, de leur volumétrie et de leurs flux d'alimentation.
+
+**3. Prochaines étapes**
+
+- Déclarer l'IT initiative via le PRJ Creation Form, confirmer son ownership et définir la gouvernance appropriée, notamment dans le contexte CIB / ITG.
+- Échanger avec le Data Architect d'ITG afin de définir les composants nécessaires, leur dimensionnement et l'architecture cible au regard de nos besoins.
+- Identifier, avec le Data Architect qui sera assigné côté CIB et le CDO, la classification des données et les modalités d'hébergement autorisées.
+- Vérifier la possibilité de réutiliser un compte IBM existant afin de réduire le délai d'onboarding.
+- Clarifier les modalités de souscription à IBM COS et la possibilité de mener les démarches en parallèle de celles de DataHub V2.
+- Finaliser l'estimation des coûts de Build & Run et l'évaluation du ROI en vue de la formalisation de la Project Card.
+- Définir le périmètre de la première phase du projet ainsi qu'un planning prévisionnel tenant compte des différentes dépendances et validations nécessaires.
+
+
+
+
+
+
