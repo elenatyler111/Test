@@ -1,5 +1,11 @@
-Le choix de Starburst à ce stade n'exclut pas une éventuelle migration vers Databricks à moyen ou long terme. L'adoption d'une architecture modulaire reposant sur des formats de données ouverts permettrait de faciliter cette transition.
+- **Agentic AI & Identity Security:** The increasing adoption of AI agents introduces new cybersecurity challenges. Managing agent identities, controlling their access rights and actions, and enforcing the principle of least privilege will become increasingly critical. AXA shared concrete examples of attacks involving AI agents.
 
-Victor a également réalisé une analyse comparative approfondie de ces deux solutions, incluant les modalités techniques, les impacts et les risques associés à une éventuelle migration de Starburst vers Databricks (cf. document joint).
+- **Data Foundation:** A unified, reliable and well-governed data foundation is a key enabler for scaling AI initiatives beyond isolated PoCs and supporting enterprise-wide adoption.
 
-Le choix de Starburst à ce stade n'exclut pas une éventuelle migration vers Databricks à terme. Cette transition pourrait être facilitée par certains choix d'architecture et de formats de données ouverts (cf. analyse comparative Starburst / Databricks réalisée par Victor, incluant une étude des modalités et impacts de migration).
+- **AI Governance & ROI:** Beyond technical feasibility, organisations need to focus on measurable business value, industrialisation and continuous monitoring of AI performance, risks and ROI.
+
+- **Human-Agent Collaboration:** The emergence of hybrid teams composed of both humans and AI agents raises new questions around organisational models, collaboration, task allocation, responsibilities and human oversight.
+
+- **Market Insights & Strategic Opportunities:** Discussions with several technology providers helped identify emerging products, services and capabilities that could provide valuable input for our future Production Security strategy.
+
+Regarding the event itself, the Grand Palais was a particularly impressive and beautiful venue.
