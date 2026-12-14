@@ -1,43 +1,5 @@
-Bonjour Delphine,
+Enfin, je tiens à préciser que l’orientation technologique proposée dans cette analyse constitue une recommandation basée sur les besoins identifiés et les éléments recueillis à ce stade, et non une décision définitive.
 
-Merci pour ton retour et tes remarques !
+Je reste bien entendu ouverte aux différentes options, y compris OpenSearch. Si cette solution devait être retenue, il serait toutefois nécessaire d’évaluer les coûts et les charges supplémentaires liés aux développements spécifiques, à l’intégration des données ainsi qu’à la maintenance des composants nécessaires pour couvrir nos besoins.
 
-Voici quelques éléments de réponse avant notre point :
-
-1. Spark
-
-Je n’écarte pas Spark à ce stade. Comme indiqué dans le tableau comparatif, l’offre DataHub V2 propose plusieurs composants, notamment Starburst, Spark et Airflow.
-
-Starburst est le composant que nous avons identifié comme indispensable dans le cadre de cette option. La nécessité d’intégrer les autres composants reste à confirmer avec le Data Architect, en fonction de nos use cases, de la volumétrie et de la complexité des traitements.
-
-Spark pourrait effectivement être pertinent pour certains use cases, notamment le Role Mining.
-
-L’objectif de cette analyse est de proposer une recommandation technologique et non de figer l’architecture cible à ce stade.
-
-2. Analyse comparative des solutions
-
-Je suis d’accord avec le principe d’une matrice de scoring pondérée. Il serait également intéressant de distinguer les critères éliminatoires des critères pondérés, notamment pour les exigences de sécurité et de conformité.
-
-Pas de souci pour revoir notre assessment avec Kaouther. Je propose également d’y associer les CIB Technical Architects, avec lesquels nous avons déjà échangé sur le sujet.
-
-Ayant une vision transverse des solutions et des offres de service disponibles au sein de BNP Paribas CIB, ils pourront nous apporter un regard complémentaire sur l’adéquation des différentes solutions à nos besoins.
-
-3. Data Storage et Databricks
-
-Les exigences liées au stockage des données sont effectivement à formaliser dans nos requirements et concernent l’ensemble des solutions évaluées, et pas uniquement Databricks.
-
-Dans le cas de Starburst, comme indiqué dans l’analyse technique, si nous souhaitons reconstituer la couche de données de la base de Reporting et disposer d’un stockage persistant, nous envisageons de nous appuyer sur IBM COS. Ce choix reste également à confirmer avec le Data Architect.
-
-Pour rappel, IBM COS constitue une offre de service distincte de DataHub V2.
-
-Concernant Databricks, l’environnement Azure correspondrait a priori à un hébergement de type 3 (à confirmer).
-
-La possibilité d’utiliser ces solutions de stockage pour nos données IAM dépendra notamment de la classification de nos données et des conditions d’hébergement associées, à valider avec les interlocuteurs Data Architecture / CDO CIB. C’est justement l’une des démarches en cours.
-
-Par ailleurs, l’offre Databricks n’étant pas encore disponible, elle reste à ce stade une option alternative à considérer.
-
-On pourra approfondir ces différents points lors de notre réunion.
-
-Bonne journée,
-
-Weize
+L’objectif est de retenir la solution la plus adaptée à nos besoins, tant sur le plan fonctionnel et technique qu’en termes de coûts de Build & Run à moyen et long terme.
