@@ -1,0 +1,59 @@
+把你的年度回顾和职业诉求在会前用邮件发给 Delphine 是个非常聪明、且具战略防卫性的做法：不仅能防止她在会上打断你或随意曲解你的工作边界，还能直接留下书面轨迹（Trace écrite），为后续进入评估系统以及同步给上级做足铺垫。
+这封邮件的语气要保持专业、客观、不卑不亢，既展现出极高的准备度，又把所有的“超纲贡献”和“2027 职级对齐诉求”清清楚楚地摆在台面上。你可以直接复制以下法语邮件模板，检查细节后发送：
+Objet : Préparation entretien d’évaluation 2026 – Rétrospective & Perspectives 2027
+Bonjour Delphine,
+En vue de notre entretien d’évaluation annuel de tout à l’heure, et comme convenu, je te partage en amont ma rétrospective détaillée de l’année 2026 ainsi que ma vision pour 2027, structurées autour de mes objectifs initiaux et de l’évolution réelle de mon périmètre.
+1. Bilan détaillé des objectifs 2026
+1) Étude et déploiement de l’IA dans l’écosystème IAM (Chatbot MyIAM)
+ * Gouvernance et pilotage transverse : Mon rôle a largement dépassé la simple collaboration. J’ai assuré le pilotage continu du stream MyIAM tout au long de l’année : rédaction dès février du Project Scope pour poser un cadre de référence clair, coordination quotidienne entre l’Innovation Lab, l’équipe de développement en Inde, Ghassen et Satish, suivi de l’avancement et rédaction de l’intégralité des comptes rendus.
+ * Delivery, Sprints et stratégie de Go-live : J’ai assuré le rôle de Project Lead en répartissant les tâches et en définissant les livrables de chaque sprint. Pour le premier go-live prévu l’année prochaine, j’ai structuré un déploiement pragmatique en deux temps : une mise à disposition plus rapide sur TWIN, suivie d’une intégration ultérieure dans l’interface MyIAM (décalage lié aux contraintes de ressources côté développement).
+ * Recette (UAT) et réduction des coûts : J’ai piloté trois vagues de tests (UAT), dont la troisième a permis de collecter plus de 70 retours utilisateurs, exploités avec l’Innovation Lab pour affiner en continu le comportement du chatbot. Sur l’impact coûts, j’ai mis en évidence deux leviers : un gain direct en libérant du temps pour l’équipe support sur les requêtes récurrentes afin qu’elle se concentre sur les cas complexes (toute optimisation d’effectifs restant soumise à la validation du management en Inde), ainsi qu’une réduction des coûts cachés liés à la surcharge opérationnelle, aux délais de traitement et au turnover sur des tâches à faible valeur ajoutée.
+ * Vision stratégique : J’ai pris de la hauteur au-delà d’un simple catalogue de cas d’usage en identifiant que la scalabilité de l’IA repose avant tout sur une architecture de données solide, ce qui m’a amenée à piloter l’initiative stratégique Data Lake.
+2) Étude et cadrage d’un Data Lake
+ * Alors que l’objectif initial évoquait une étude en mode POC sur le périmètre IAM avec l’appui d’experts, ce sujet a pris une dimension nettement plus stratégique et transverse.
+ * J’ai mené un benchmark approfondi à travers plusieurs entités du Groupe (PA3I, ITG, BCEF, Cardif, CIB) et rédigé un rapport de référence de plus de 30 pages.
+ * J’ai piloté l’évaluation des plateformes (Starburst, Databricks, OpenSearch) ainsi que l’inventaire des sources de données.
+ * Le périmètre s’est élargi au-delà de l’IAM pour couvrir l’ensemble de Production Security, et j’ai structuré la Project Card officielle en vue de la validation budgétaire.
+3) Onboarding, encadrement et transfert de connaissances
+ * Recrutement et tutorat : Au-delà d’une simple participation à l’onboarding, j’ai rédigé la fiche de poste, contribué au recrutement et assuré le tutorat opérationnel ainsi que l’encadrement quotidien de Victor (alternant Data Engineer arrivé en septembre) sur le cadrage et le suivi de ses livrables Data Lake.
+ * Continuité opérationnelle France / Inde : J’ai assuré le transfert de connaissances, la documentation et la passation de processus récurrents critiques, notamment les extractions mensuelles liées aux audits GM.
+2. Synthèse & Perspectives 2027
+En mettant en regard les objectifs définis en début d’année et la réalité de mes réalisations en 2026, il apparaît un décalage très net : j’occupe aujourd’hui de fait un rôle de Project Lead / Stream Lead, combinant pilotage transverse, cadrage stratégique, coordination internationale et encadrement.
+Pour 2027, mes attentes s’articulent autour de deux axes principaux :
+ * Reconnaissance du périmètre réel : Que ce niveau de responsabilité et de contribution soit clairement acté dans mon évaluation écrite 2026.
+ * Alignement de positionnement et évolution : Que mon grade et mon positionnement officiel évoluent en 2027 afin de refléter pleinement les responsabilités que j’assume déjà au quotidien (rôle de Project Lead / Gouvernance Data & IA), en définissant ensemble des objectifs et des jalons clairs en ce sens.
+Je me réjouis d’échanger avec toi de vive voix sur ces différents points tout à l’heure.
+Bien cordialement,
+Weize
+发送前小检查：
+ * 把开头和结尾的 tout à l’heure 确认一下——如果距离开会还有几个小时，用 tout à l’heure 非常自然；如果是提前一天发，改成 lors de notre point 即可。
+ * 发送后，你自己在会上只需要拿着这份邮件的打印件或看着屏幕逐段过，节奏就完全掌握在你手里了。需要再微调任何措辞吗？
+
+
+我已将邮件中的 Data Lake 部分修正为准确的技术选型分析（Technical Analysis），删去了未填写 Project Card 的表述，整体保持专业克制、重点突出你超纲统筹的口吻。
+To: Delphine Menjikoff
+Subject: Préparation entretien d’évaluation 2026 – Rétrospective & Perspectives 2027
+Bonjour Delphine,
+En vue de notre entretien d’évaluation annuel, et comme convenu, je te partage en amont ma rétrospective détaillée de l’année 2026 ainsi que ma vision pour 2027, structurées autour de mes objectifs initiaux et de l’évolution réelle de mon périmètre.
+ * Bilan détaillé des objectifs 2026
+ * Étude et déploiement de l’IA dans l’écosystème IAM (Chatbot MyIAM)
+ * Gouvernance et pilotage transverse : Mon rôle a largement dépassé la simple collaboration. J’ai assuré le pilotage continu du stream MyIAM tout au long de l’année : rédaction dès février du Project Scope pour poser un cadre de référence clair, coordination quotidienne entre l’Innovation Lab, l’équipe de développement en Inde, Ghassen et Satish, suivi de l’avancement et rédaction de l’intégralité des comptes rendus.
+ * Delivery, Sprints et stratégie de Go-live : J’ai assuré le rôle de Project Lead en répartissant les tâches et en définissant les livrables de chaque sprint. Pour le premier go-live prévu l’année prochaine, j’ai structuré un déploiement pragmatique en deux temps : une mise à disposition plus rapide sur TWIN, suivie d’une intégration ultérieure dans l’interface MyIAM (décalage lié aux contraintes de ressources côté développement).
+ * Recette (UAT) et réduction des coûts : J’ai piloté trois vagues de tests (UAT), dont la troisième a permis de collecter plus de 70 retours utilisateurs, exploités avec l’Innovation Lab pour affiner en continu le comportement du chatbot. Sur l’impact coûts, j’ai mis en évidence deux leviers : un gain direct en libérant du temps pour l’équipe support sur les requêtes récurrentes afin qu’elle se concentre sur les cas complexes (toute optimisation d’effectifs restant soumise à la validation du management en Inde), ainsi qu’une réduction des coûts cachés liés à la surcharge opérationnelle, aux délais de traitement et au turnover sur des tâches à faible valeur ajoutée.
+ * Vision stratégique : J’ai pris de la hauteur au-delà d’un simple catalogue de cas d’usage en identifiant que la scalabilité de l’IA repose avant tout sur une architecture de données solide, ce qui m’a amenée à piloter l’initiative stratégique Data Lake.
+ * Étude et cadrage d’un Data Lake
+ * Alors que l’objectif initial évoquait une étude en mode POC sur le périmètre IAM avec l’appui d’experts, ce sujet a pris une dimension nettement plus stratégique et transverse.
+ * J’ai mené un benchmark approfondi à travers plusieurs entités du Groupe (PA3I, ITG, BCEF, Cardif, CIB) et rédigé un rapport de référence de plus de 30 pages.
+ * J’ai piloté l’analyse technique et le choix des plateformes (Technical Analysis sur Starburst, Databricks, OpenSearch) ainsi que l’inventaire des sources de données et le cadrage des besoins métiers et techniques.
+ * Le périmètre s’est élargi au-delà de l’IAM pour couvrir l’ensemble de Production Security, en posant les bases nécessaires au lancement officiel du projet.
+ * Onboarding, encadrement et transfert de connaissances
+ * Recrutement et tutorat : Au-delà d’une simple participation à l’onboarding, j’ai rédigé la fiche de poste, contribué au recrutement et assuré le tutorat opérationnel ainsi que l’encadrement quotidien de Victor (alternant Data Engineer arrivé en septembre) sur le cadrage et le suivi de ses livrables Data Lake.
+ * Continuité opérationnelle France / Inde : J’ai assuré le transfert de connaissances, la documentation et la passation de processus récurrents critiques, notamment les extractions mensuelles liées aux audits GM.
+ * Synthèse & Perspectives 2027
+En mettant en regard les objectifs définis en début d’année et la réalité de mes réalisations en 2026, il apparaît un décalage très net : j’occupe aujourd’hui de fait un rôle de Project Lead / Stream Lead, combinant pilotage transverse, cadrage stratégique, coordination internationale et encadrement.
+Pour 2027, mes attentes s’articulent autour de deux axes principaux :
+ * Reconnaissance du périmètre réel : Que ce niveau de responsabilité et de contribution soit clairement acté dans mon évaluation écrite 2026.
+ * Alignement de positionnement et évolution : Que mon grade et mon positionnement officiel évoluent en 2027 afin de refléter pleinement les responsabilités que j’assume déjà au quotidien (rôle de Project Lead / Gouvernance Data & IA), en définissant ensemble des objectifs et des jalons clairs en ce sens.
+Je me réjouis d’échanger avec toi de vive voix sur ces différents points lors de notre entretien.
+Bien cordialement,
+Weize
