@@ -1,5 +1,83 @@
-Enfin, je tiens à préciser que l’orientation technologique proposée dans cette analyse constitue une recommandation basée sur les besoins identifiés et les éléments recueillis à ce stade, et non une décision définitive.
+IAM Weekly Meeting 不需要讲得像 Sprint Review 那么详细，主要让大家了解目前的进展、下一步计划，以及需要他们参与的事项。你可以这样说，比较自然，整个 update 大概两三分钟。
 
-Je reste bien entendu ouverte aux différentes options, y compris OpenSearch. Si cette solution devait être retenue, il serait toutefois nécessaire d’évaluer les coûts et les charges supplémentaires liés aux développements spécifiques, à l’intégration des données ainsi qu’à la maintenance des composants nécessaires pour couvrir nos besoins.
+1. Progress – 上周进展
 
-L’objectif est de retenir la solution la plus adaptée à nos besoins, tant sur le plan fonctionnel et technique qu’en termes de coûts de Build & Run à moyen et long terme.
+So, regarding the Agentic AI project, last Friday we had the Sprint 3 Review and Sprint 4 Planning with the Innovation Lab and the development teams.
+
+The second batch of MyIAM APIs has been integrated into the Agent. So we can now cover additional use cases, such as identity search, team details, user access rights and pending approvals.
+
+For Sprint 4, the main objective is to complete the integration of the seven remaining endpoints, covering the third and fourth batches of MyIAM APIs.
+
+Considering the holiday period, we proposed to have the next Sprint Review and Demo on the 11th of January.
+
+2. Next steps – Technical & Functional Testing
+
+Now that the first two batches of APIs have been integrated into the Agent, I think we can already start testing, without waiting for the integration of all the remaining endpoints.
+
+There will be two types of testing: technical testing and functional testing.
+
+* For technical testing, the objective is to make sure that the entire integration chain works properly, from the Agent to the MyIAM APIs through the MCP.
+* For functional testing, the objective is to make sure that the Agent correctly understands the users’ questions and provides accurate and relevant answers from a business perspective.
+
+The idea is to identify any issues or areas for improvement, whether on the MyIAM API side, the MCP side or the Agent side, so that we can address them in parallel with the ongoing development.
+
+3. Test data – 目前的限制
+
+One of the challenges we still have is the limited amount of data available in the STG environment.
+
+So we may need some support from the APS or development team to prepare additional test data based on the scenarios we want to cover.
+
+4. Organization of testing – 需要团队参与
+
+On our side, I’d like us to start preparing the test scenarios this week and identify who could participate in the functional testing, particularly within the MyIAM Support Team.
+
+Fred, maybe we can have a dedicated session this week to define the test scenarios and agree on how we want to organize the testing.
+
+5. January roadmap – 后续计划
+
+In parallel, we are also planning to start the development of the MyIAM widget in January, so that users will eventually be able to access the Agent directly from the MyIAM interface.
+
+We’ll also need to start discussing our target date and deployment strategy for the first go-live, whether we start with Twin only or with both Twin and LLM@CIB.
+
+我建议你今天重点强调第二部分和第四部分。因为你不仅是在汇报进展，还需要推动 IAM 团队开始参与测试。
+
+尤其是 “without waiting for the integration of all the remaining endpoints” 这句话，能够很好地解释为什么你现在就要启动测试：让 testing 和 development 并行推进，而不是等所有开发完成后才集中发现问题。
+
+
+你可以在 IAM 周会上直接向 Paramesh 提出，希望和他一起确定 technical testing 的具体方案，因为他更熟悉 MyIAM API 的技术实现以及现有的 testing process。
+
+比较自然的口语版本
+
+Regarding the technical testing, I think we’ll mainly need support from Paramesh and the development team, and potentially from the testing team as well.
+
+Paramesh, I’d like to have a dedicated session with you this week to discuss how we should organize the technical testing.
+
+Since you’re more familiar with the technical implementation of the MyIAM APIs and the existing testing process, I’d like to get your input on the best approach.
+
+We need to define what needs to be tested, how we’re going to perform the tests, and who should be involved.
+
+Do you think we also need to involve the testing team?
+
+如果你想进一步明确测试范围
+
+I’d also like to understand what has already been tested on the MyIAM API side and what still needs to be validated from an end-to-end integration perspective, including the MCP and the Agent.
+
+This way, we can avoid duplicating tests that have already been performed by the development team.
+
+然后过渡到 Functional Testing
+
+As for functional testing, Fred, I think we can work together to define the test scenarios and involve the MyIAM Support Team.
+
+The idea would be to start with the first two batches and gradually extend the testing scope as the remaining endpoints are integrated.
+
+我觉得你尤其需要和 Paramesh 确认以下几个方面：
+
+* Testing scope： 哪些技术测试已经完成，哪些还需要做。
+* Testing approach： 如何测试，用什么工具，在什么环境测试。
+* Responsibilities： MyIAM Dev、Testing Team、MCP Dev 和 Innovation Lab 分别负责哪些测试。
+* Test data： 如何准备足够的 STG 数据。
+* Defect management： 如何记录、分配和跟踪发现的问题。
+
+你不需要自己提前制定完整的 technical testing methodology。你作为 PM，负责推动测试启动、协调相关人员、明确测试范围和验收标准；具体的技术测试方案可以由 Paramesh 和相关技术团队共同制定。
+
+这样既能体现你的 ownership，也能充分利用团队成员的专业知识。
