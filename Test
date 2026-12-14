@@ -1,18 +1,17 @@
-非常建议加上，但千万不要用“陪跑”这种偏弱的词，要升级成“参与并支撑高层治理与决策（Contribution & préparation des comités de pilotage / SteerCo）”！
-在法企（尤其是大行 CIB 这种重层级、重治理的环境）里，能进 SteerCo（Comité de pilotage） 或者给 SteerCo 准备材料、跟进决策，本身就是 Project Lead / 准管理层 才有的核心曝光度。普通执行岗平时根本接触不到 SteerCo 层面，只会在底下写代码或做单点执行。
-为什么加进邮件里很加分？
- * 直接证明你的层级高度：说明你的工作不只是“低头干活”，而是直接服务于管理层决策（准备材料、对齐议题、跟进治理决议），这与你主张的 Project Lead / Gouvernance 定位完美契合。
- * 暗示你的高层可见度（Visibilité）：Delphine 看到你把 SteerCo 写进书面回顾，会立刻意识到你平时的工作是直接露在高层（Patrick 甚至 François 等）眼皮底下的，她在写评估或定级时就更不敢随意压低你的分量。
-怎么写进邮件最自然、不显刻意？
-建议直接加在 第 2 部分（Data Lake） 或者 第 1 部分（MyIAM） 对应的项目治理里，用词要专业稳重（例如：préparation des supports de décision, contribution aux comités de pilotage (SteerCo) et suivi de la gouvernance）。
-你可以直接把下面这一小段插进邮件里（比如放在 Data Lake 部分的最后一条，或者单独作为治理亮点）：
->  * Gouvernance & Comités de pilotage (SteerCo) : J’ai également contribué activement à la préparation et au suivi des comités de pilotage (SteerCo) autour de ces initiatives stratégiques (élaboration des supports, synthèse des avancements et alignement sur les décisions clés avec le management).
-> 
-如果你要直接更新进完整邮件的 Data Lake 板块，替换成下面这样即可：
-> 2) Étude et cadrage d’un Data Lake
->  * Alors que l’objectif initial évoquait une étude en mode POC sur le périmètre IAM avec l’appui d’experts, ce sujet a pris une dimension nettement plus stratégique et transverse.
->  * J’ai mené un benchmark approfondi à travers plusieurs entités du Groupe (PA3I, ITG, BCEF, Cardif, CIB) et rédigé un rapport de référence de plus de 30 pages.
->  * J’ai piloté l’analyse technique et le choix des plateformes (Technical Analysis sur Starburst, Databricks, OpenSearch) ainsi que l’inventaire des sources de données et le cadrage des besoins métiers et techniques.
->  * Le périmètre s’est élargi au-delà de l’IAM pour couvrir l’ensemble de Production Security, et j’ai contribué à la préparation et au suivi des comités de pilotage (SteerCo) pour appuyer les décisions de lancement et de gouvernance.
-> 
-这样改完，“跨实体调研 + 技术选型 + 支撑 SteerCo 决策” 三件套齐活，项目负责人的轮廓就非常完整了。可以直接发！
+可以看到你正在邮件草稿里按照 "目标原文" : 实际交付 的对比格式精细打磨第 3 点（Onboarding de nouveaux arrivants）。把 b 点聚焦到全年持续的知识转移（针对 Inno Lab 和 Victor），同时将 GM audits extractions 独立拆出来作为年度重点交付，逻辑会非常清晰且有分量。
+以下是直接适配你当前排版风格的法语替换文本：
+1. 修改后的第 3 点（聚焦全年持续知识转移给 Inno Lab 与 Victor）
+3) Onboarding de nouveaux arrivants
+a. "Participer a l'encadrement et l'apprentissage de nouveaux arrivants" : Au-delà d'une simple participation à l'onboarding, j'ai rédigé la fiche de poste, contribué au recrutement et assuré le tutorat opérationnel ainsi que l'encadrement quotidien de Victor (alternant Data Engineer arrivé en septembre) sur le cadrage et le suivi de ses livrables Data Lake.
+b. "Transférer les connaissances aux autres membres de l'équipe et nouveaux arrivants en France ou en Inde" : Il s'agit d'une action continue que j'ai menée tout au long de l'année, aussi bien auprès de l'Innovation Lab (partage de l'expertise métier IAM et des règles fonctionnelles pour l'entraînement du chatbot) qu'auprès de Victor (montée en compétence sur l'écosystème IAM, l'architecture des données et les outils).
+
+2. 新增独立板块：重点突出 GM Audits Extractions
+你可以紧接在第 3 点之后、2. Synthèse & Perspectives 2027 之前，加入这一独立板块（顺便提一句，你截图里 2. Synthèse & Perspectives 2027 下面第二行 transverse 那个词中间有个光标，注意检查别不小心删掉或打错字母）：
+4) Pilotage et fiabilisation des extractions mensuelles pour les audits GM (Hors objectifs initiaux)
+En parallèle de mes objectifs principaux, j'ai assuré tout au long de l'année la gestion critique des extractions mensuelles destinées aux audits GM :
+• Garantir la conformité, la fiabilité et le respect strict des délais sur l'ensemble des extractions réglementaires.
+• Structurer la documentation et accompagner l'automatisation ainsi que la passation de ces processus récurrents afin de sécuriser la continuité opérationnelle et dégager du temps sur des sujets à plus forte valeur ajoutée.
+
+如果你需要将 GM 审计具体涉及的 7 项数据提取（或对接的具体同事如 Thomas / 印度团队）写得更细，也可以告诉我，我帮你浓缩进这两条 bullet points 里。
+
+
