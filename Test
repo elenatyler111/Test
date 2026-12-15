@@ -1,0 +1,160 @@
+这次会议主要是让 Innovation Lab 理解每个 endpoint 的 functional purpose、user intent 和 use cases，这样他们就知道 Agent 应该在什么情况下调用哪个 tool。不需要详细解释 input parameters 和 response schema，这部分可以留给 Paramesh。
+
+你可以按照以下顺序介绍，整体大概5–8分钟。
+
+1. Introduction
+
+So, as agreed during our last Sprint Planning, the objective of today’s session is to go through the seven remaining MyIAM API endpoints that we plan to integrate into the Agent during Sprint 4.
+
+I’ll mainly focus on the functional aspects, so what each endpoint does, in which situations the Agent should call it, and some examples of questions that users might ask.
+
+These seven endpoints mainly cover three functional areas: Entitlement Catalog, Ownership and Team Access.
+
+2. Entitlement Catalog
+
+① searchEntitlements
+
+Let’s start with searchEntitlements.
+
+The purpose of this endpoint is to allow users to explore the MyIAM entitlement catalog and find specific access rights based on their needs.
+
+For example, a user might ask:
+
+* What entitlements are available for Bloomberg?
+* Is there a read-only access for this application?
+* What types of access are available for SAP?
+* Can you find an entitlement related to reporting?
+
+So basically, when a user is looking for a specific access right or wants to know what types of access are available for an application, the Agent should use this endpoint.
+
+It’s purely a discovery function. It doesn’t submit any access request or check whether the user is eligible for the access.
+
+② searchRoles
+
+The second endpoint is searchRoles.
+
+It’s quite similar to the previous one, but instead of searching for individual entitlements, we’re searching for Business Roles or IT Roles in MyIAM.
+
+For example:
+
+* What is the Trader FX role?
+* What roles are available for the settlements team?
+* What does the Risk Analyst role include?
+* Which roles are owned by a specific user?
+* Show me the IT Roles related to Bloomberg.
+
+The main difference between these two endpoints is that the first one searches for individual access rights, while the second one searches for roles, which can include a set of access rights.
+
+3. Ownership
+
+Now, let’s move on to the ownership part, where we have four endpoints.
+
+③ getUserOwnership
+
+The first one is getUserOwnership.
+
+The purpose of this endpoint is to retrieve the different responsibilities associated with a given user in MyIAM.
+
+It can cover application ownership, entitlement ownership, role ownership, but also other types of responsibilities, such as being an approver or a workgroup owner.
+
+For example:
+
+* What are my responsibilities in MyIAM?
+* Which applications do I own?
+* Which entitlements am I responsible for?
+* What is this person responsible for in MyIAM?
+* Which workgroups am I a member of?
+
+So here, we’re starting from a user and trying to identify what this person owns or is responsible for in MyIAM.
+
+④ getApplicationOwner
+
+The next one is getApplicationOwner.
+
+This one is quite straightforward. When a user wants to know who is responsible for a specific application in MyIAM, the Agent should call this endpoint.
+
+For example:
+
+* Who is the owner of Bloomberg?
+* Who is responsible for the SAP application in MyIAM?
+* Who should I contact regarding the ownership of this application?
+
+So, unlike the previous endpoint, here we’re starting from an application rather than a user.
+
+⑤ getEntitlementOwner
+
+Then we have getEntitlementOwner.
+
+It’s the same principle as the previous endpoint, but at the entitlement level rather than the application level.
+
+For example:
+
+* Who is the owner of this entitlement?
+* Who is responsible for the Bloomberg Full Access entitlement?
+* Who should I contact regarding this specific access right?
+
+The important thing here is to distinguish between application ownership and entitlement ownership, because they are not necessarily the same person.
+
+⑥ getWorkgroupMember
+
+The last endpoint in the ownership category is getWorkgroupMember.
+
+In MyIAM, we have different workgroups that can be used, for example, as approval groups or administrative groups.
+
+Sometimes, users can see the name of a workgroup, but they don’t necessarily know who the actual members of that group are.
+
+So this endpoint allows the Agent to retrieve the list of members behind a specific workgroup, subject to the applicable access restrictions.
+
+For example:
+
+* Who is behind the ADM-Approver group?
+* Who are the members of the Risk Approvers workgroup?
+* Who belongs to this approval group?
+
+4. Team Access
+
+⑦ getTeamAccess
+
+And finally, we have getTeamAccess, which is mainly intended for managers.
+
+The objective is to provide managers with a consolidated view of the access rights held by their team members.
+
+For example, a manager might ask:
+
+* What does my team have access to?
+* Who in my team has access to Bloomberg?
+* Do all my team members have the same access rights?
+* Which of my team members have manual entitlements?
+* Show me the expiring access rights within my team.
+
+The main difference between this endpoint and getUserAccess, which we introduced in the previous batch, is that getUserAccess focuses on an individual user, whereas getTeamAccess provides a consolidated view at team level.
+
+5. 最后总结并询问是否需要 Demo
+
+So, that’s basically the functional scope of the seven remaining endpoints.
+
+I won’t go into the technical details today, as you already have the specifications and the Postman collection.
+
+Is everything clear from a functional perspective? Are there any particular use cases or scenarios that you’d like me to clarify?
+
+If needed, Paramesh can also give you a quick demo of some of these endpoints, so that you can better understand how they work and what kind of data they return.
+
+Paramesh, would that be possible if the team needs it?
+
+另外，我建议你在会议中尤其强调下面几个容易混淆的 endpoints，因为这直接关系到 Agent 的 tool selection。
+
+Endpoint	User intent
+searchEntitlements	What access rights are available?
+searchRoles	What roles are available?
+getUserOwnership	What does this person own?
+getApplicationOwner	Who owns this application?
+getEntitlementOwner	Who owns this entitlement?
+getWorkgroupMember	Who belongs to this workgroup?
+getTeamAccess	Who in my team has access to what?
+
+有两点需要注意：
+
+* 严格来说，按照你之前的 tracker，这7个 endpoints 属于 Batch 3（6个）和 Batch 4（1个），所以我在开场用了 the seven remaining endpoints，避免 batch 编号上的混淆。
+* 你截图中的部分 specifications 是之前的设计版本，尤其是 fuzzy matching、security restrictions 和 getUserOwnership 的覆盖范围，最终技术行为仍然应该以 Paramesh 最新的 API implementation 和 Postman collection 为准。
+
+你今天只需要把业务场景讲清楚，让他们理解 Agent 在什么情况下应该调用哪个 endpoint，就已经达到了这次会议的主要目的。
