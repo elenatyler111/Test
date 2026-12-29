@@ -1,9 +1,4 @@
-Endpoint	Functionalities	Example questions
-searchRequestByUser	Retrieve user requests	What are my pending requests?
-searchRequestByAppEnt	Search by application or entitlement	Show my requests for [APP].
-getRequestDetails	Retrieve request details	Who needs to approve my request?
-searchIdentity	Search for identities	Can you find [Name]?
-getIdentityDetails	Retrieve identity information	Who is my manager?
-getTeamDetails	Retrieve team information	Who are my direct reports?
-getUserAccess	Retrieve granted accesses	What accesses do I have?
-getPendingApprovals	Retrieve pending approvals	What do I need to approve?
+Support Team	All applicable endpoints	Real-life user scenarios and frequently asked questions	2–3 questions per endpoint
+Testing Team	All endpoints	API functional coverage, input/output accuracy and error handling	Based on API specifications
+Delphine & Fred	All applicable endpoints	Business rules, manager perspective and functional completeness	2–3 questions per endpoint
+Victor	All applicable endpoints	User experience, usability and conversation flow	2–3 questions per endpoint
