@@ -1,10 +1,12 @@
-=NB.SI.ENS(feedback[[Endpoint]:[Endpoint]];$A17;feedback[[Result]:[Result]];C$16)
+=B25
 
-=SOMME(C17:F17)
+=SIERREUR(MOYENNE(K3:K12);"")
 
-=SIERREUR(C17/SOMME(C17:E17);"")
+=G25
 
-=SOMME(B17:B24)
+=SIERREUR(D25/SOMME(C25:E25);"")
 
-=SIERREUR(C25/SOMME(C25:E25);"")
+=SIERREUR(E25/SOMME(C25:E25);"")
+
+=F25
 
