@@ -1,4 +1,6 @@
-Support Team	All applicable endpoints	Real-life user scenarios and frequently asked questions	2–3 questions per endpoint
-Testing Team	All endpoints	API functional coverage, input/output accuracy and error handling	Based on API specifications
-Delphine & Fred	All applicable endpoints	Business rules, manager perspective and functional completeness	2–3 questions per endpoint
-Victor	All applicable endpoints	User experience, usability and conversation flow	2–3 questions per endpoint
+=NB.SI.ENS(Feedback[[Tester Name]:[Tester Name]];$A2;Feedback[[Endpoint]:[Endpoint]];B$1)
+
+=SOMME(B2:I2)
+
+=NB.SI(B2:I2;">=2")/8
+
