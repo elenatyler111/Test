@@ -15,3 +15,11 @@ General Testing Instructions
 - Provide comments for Partially OK, KO and Blocked results.
 - Please mask sensitive information before recording feedback.
 
+
+
+=NB.SI.ENS(feedback[[Tester Name]:[Tester Name]];$A3;feedback[[Endpoint]:[Endpoint]];B$2;feedback[[Result]:[Result]];"<>";feedback[[Result]:[Result]];"<>Blocked")
+
+=NB.SI(B3:I3;">=2")/8
+
+=MOYENNE(K3:K12)
+
