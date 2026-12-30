@@ -1,25 +1,76 @@
-MyIAM Agent – Functional Testing 01
+Subject: MyIAM AI Agent – Functional Testing | Round 1 – Deadline 12 January 2027
 
-| Result | Definition |
-|---|---|
-| 🟢 OK | Accurate and complete response. |
-| 🟠 Partially OK | Relevant but incomplete or partially accurate response. |
-| 🔴 KO | Incorrect, misleading or unauthorised response. |
-| ⚪ Blocked | Unable to perform the test due to an external constraint. |
+Hi all,
 
-General Testing Instructions
-- Please test each applicable endpoint using 2–5 questions.
-- Refer to the Test Scenarios tab for guidance and use your own wording.
-- Verify the agent's responses against MyIAM STG data.
-- Record each question and response in the Testing Feedback tab.
-- Provide comments for Partially OK, KO and Blocked results.
-- Please mask sensitive information before recording feedback.
+First of all, Happy New Year to everyone! I hope you all had a wonderful holiday break.
 
+Following the integration of the first two batches of MyIAM APIs into our AI Agent, we are launching the first round of functional testing ahead of our next SteerCo.
 
+As many colleagues were on leave over the year-end period, we have set the testing deadline for Tuesday, 12 January 2027, allowing us sufficient time to consolidate and analyse the feedback before the SteerCo on 18 January.
 
-=NB.SI.ENS(feedback[[Tester Name]:[Tester Name]];$A3;feedback[[Endpoint]:[Endpoint]];B$2;feedback[[Result]:[Result]];"<>";feedback[[Result]:[Result]];"<>Blocked")
+The objective of this testing campaign is to assess the agent's functional coverage, response accuracy, compliance with access control rules and ability to address real-life user needs.
+1. Testing participants
+The following testers have initially been identified:
+- Support Team: Nelson, Saikat, Sandeep
+- Development Team: Paramesh
+- Testing Team: Sunitha, Ragu, one additional tester to be confirmed
+- MyIAM Paris Team: Delphine, Fred, Victor
+@Support Team Lead @Testing Team Lead
 
-=NB.SI(B3:I3;">=2")/8
+We would need at least 3 participants from each of the Support and Testing teams. Please feel free to coordinate internally and adjust the allocation based on everyone's availability.
 
-=MOYENNE(K3:K12)
+Should there be any changes, please update the tester names directly in the first tab of the Excel tracker.
+2. Testing environment
+Please access the Twin platform and select the MyIAM model to perform your tests.
+- Twin platform: [Link]
+- MyIAM STG: [Link]
+- Functional Testing Tracker: [Link]
+3. Testing instructions
+The Excel tracker consists of four tabs:
 
+① Testing Guidelines
+
+Provides an overview of each tester's scope, testing focus and expected effort.
+
+Each participant is expected to ask 2–5 questions per applicable endpoint, using their own wording and taking into account their respective testing focus.
+
+② Test Scenarios
+
+This first round covers the 8 read-only endpoints delivered as part of the first two API batches.
+
+For each endpoint, you will find its functional description, agent trigger, example queries and applicable security controls.
+
+The example queries are provided for guidance only. Please feel free to explore additional scenarios based on your experience.
+
+③ Testing Feedback
+
+For each question tested, please:
+- Select your tester name and the corresponding endpoint.
+- Copy and paste your question and the agent's response, masking any sensitive information.
+- Verify the response against the information available in MyIAM STG.
+- Select the appropriate result according to the criteria below.
+- For any result other than OK, complete the Expected Answer / Feedback field and select the relevant Issue Category.
+Result	Definition
+🟢 OK	Accurate, complete and relevant response.
+🟠 Partially OK	Relevant but incomplete or partially accurate response.
+🔴 KO	Incorrect, misleading or unauthorised response.
+⚪ Blocked	Unable to perform or validate the test due to missing STG data, insufficient permissions or technical constraints.
+Please note that STG data may be limited. An expected access restriction or a legitimate absence of data should be considered OK if handled correctly by the agent.
+
+④ Testing Dashboard
+
+This tab automatically consolidates the testing results and provides visibility on:
+- Testing progress by tester
+- Testing completion rate
+- Testing results and success rate by endpoint
+- Overall testing results
+These metrics will support our analysis, help identify areas for improvement and provide quantitative insights for the upcoming SteerCo.
+4. Next steps
+I will organise a short testing demo next week to walk you through the testing process and address any questions you may have.
+
+Please complete your tests by Tuesday, 12 January 2027, EOD.
+
+Many thanks in advance for your participation and contribution!
+
+Best regards,
+Weize
