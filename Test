@@ -1,6 +1,10 @@
-=NB.SI.ENS(Feedback[[Tester Name]:[Tester Name]];$A2;Feedback[[Endpoint]:[Endpoint]];B$1)
+=NB.SI.ENS(feedback[[Endpoint]:[Endpoint]];$A17;feedback[[Result]:[Result]];C$16)
 
-=SOMME(B2:I2)
+=SOMME(C17:F17)
 
-=NB.SI(B2:I2;">=2")/8
+=SIERREUR(C17/SOMME(C17:E17);"")
+
+=SOMME(B17:B24)
+
+=SIERREUR(C25/SOMME(C25:E25);"")
 
