@@ -1,1 +1,17 @@
-=SI(C17=0;"";C17/SOMME($C17:$E17))
+MyIAM Agent – Functional Testing 01
+
+| Result | Definition |
+|---|---|
+| 🟢 OK | Accurate and complete response. |
+| 🟠 Partially OK | Relevant but incomplete or partially accurate response. |
+| 🔴 KO | Incorrect, misleading or unauthorised response. |
+| ⚪ Blocked | Unable to perform the test due to an external constraint. |
+
+General Testing Instructions
+- Please test each applicable endpoint using 2–5 questions.
+- Refer to the Test Scenarios tab for guidance and use your own wording.
+- Verify the agent's responses against MyIAM STG data.
+- Record each question and response in the Testing Feedback tab.
+- Provide comments for Partially OK, KO and Blocked results.
+- Please mask sensitive information before recording feedback.
+
