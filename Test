@@ -1,1 +1,42 @@
+MyIAM AI Chatbot – Sprint 3 Summary & Sprint 4 Deliverables
 
+
+Hi all,
+
+First of all, I'd like to wish you all a Happy New Year! Hope you all had a great start to the year 2027.
+
+To make sure we are all aligned ahead of our next Sprint Review on 11 January, please find below a summary of Sprint 3 and the key deliverables for Sprint 4:
+
+
+Sprint 3 – Review
+
+Integration of the second batch of MyIAM APIs into the Agent completed (Ignat/Parvez/Ansuman).
+
+MCP development and alignment with the MyIAM API Postman collection ongoing (Ghassen/Satish).
+
+Sprint 4 (ending on 11 January) – Planning
+
+Integration of the remaining seven read-only MyIAM API endpoints into the Agent (Ignat/Parvez/Ansuman).
+
+Finalisation of MCP development covering all read-only MyIAM API endpoints (Ghassen/Satish).
+
+MCP industrialisation, including CI/CD setup and deployment in the DEV environment (Ghassen/Satish, with support from Tommy).
+
+Integration of the MCP Server with the Agent and initial end-to-end technical testing (Innovation Lab/Ghassen/Satish).
+
+Address remaining technical open points, particularly authentication (All).
+
+Launch of the first round of functional testing covering the first two batches of MyIAM APIs (MyIAM team).
+
+Upcoming milestones
+
+Sprint 4 Review and Sprint 5 Planning on 11 January.
+
+Completion of the first round of functional testing by 12 January.
+
+Consolidation and analysis of testing feedback ahead of the next SteerCo on 18 January.
+
+Preparation of the MyIAM Widget development.
+
+
+Thanks everyone !
